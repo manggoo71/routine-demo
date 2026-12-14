@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="홈">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>My Home</title>
+<meta name="claude:search" content="A phone-sized smart home app prop. Tapping the camera card on the home screen opens a camera view with two camera thumbnails; tapping each thumbnail plays its own recorded clip in the main view. Styled like a home automation app's camera live view.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#frame{position:absolute;left:50%;top:0;width:max(100vw,calc(100dvh*1206/2622));aspect-ratio:1206/2622;transform:translateX(-50%);overflow:hidden;container-type:inline-size}
+.scr{position:absolute;inset:0;background-size:100% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+#home{background-image:url(home_sa.jpg)}
+#cam{background-image:url(cam_sa.jpg);opacity:0;transform:scale(.92);pointer-events:none}
+body.open #home{opacity:0;transform:scale(1.06)}
+body.open #cam{opacity:1;transform:none;pointer-events:auto}
+.hit{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
+#card{left:4%;top:32.6%;width:92%;height:23.8%}
+#close{left:3.5%;top:6.8%;width:12%;height:5.4%}
+#vbox{position:absolute;left:0;top:23.65%;width:100%;height:25.82%;background:#000}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#ts2{position:absolute;left:5.8%;top:33.5%;font:2.15cqw/1 "Courier New",monospace;color:#f2f2f2;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
+#ts{position:absolute;left:1.7%;top:4.5%;font:2.3cqw/1 "Courier New",monospace;color:#fff;letter-spacing:.02em;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
+.th{position:absolute;top:50.88%;width:19.65%;height:6.56%;padding:0;border:0;background:none;cursor:pointer}
+.th>*{position:absolute;inset:0}
+.ring{background:#fff;opacity:0}
+.gap{inset:.55cqw;background:#1f1f1f;opacity:0}
+.pic{background:center/cover no-repeat;transition:inset .2s}
+.th.sel .ring,.th.sel .gap{opacity:1}
+.th.sel .pic{inset:1.25cqw}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="home" class="scr"><div id="ts2"></div><button id="card" class="hit" aria-label="카메라 열기"></button></div>
+  <div id="cam" class="scr">
+    <div id="vbox">
+      <video id="v" playsinline webkit-playsinline preload="auto" poster="p1.jpg"></video>
+      <div id="ts"></div>
+    </div>
+    <button class="th sel" data-i="0" style="left:28.69%" aria-label="카메라 1"><span class="ring"></span><span class="gap"></span><span class="pic" style="background-image:url(p1.jpg)"></span></button>
+    <button class="th" data-i="1" style="left:51.58%" aria-label="카메라 2"><span class="ring"></span><span class="gap"></span><span class="pic" style="background-image:url(p2.jpg)"></span></button>
+    <button id="close" class="hit" aria-label="닫기"></button>
+  </div>
+</div>
+<script>
+{
+const clips=[{src:'v1.mp4',poster:'p1.jpg'},{src:'v2.mp4',poster:'p2.jpg'}];
+const v=document.getElementById('v'),ts=document.getElementById('ts'),ths=[...document.querySelectorAll('.th')];
+let cur=0;
+const p=n=>String(n).padStart(2,'0');
+const ts2=document.getElementById('ts2');
+const tick=()=>{const d=new Date();ts2.textContent=ts.textContent=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+tick();setInterval(tick,1000);
+
+// iOS-style continuous-curvature (G2) squircle clip path
+const K=[[1.52866,0],[1.08849,0],[.86841,.02222],[.66993,.0655],[.63149,.07491],[.37282,.16906],[.16906,.37282],[.07491,.63149],[.02222,.86841],[0,1.08849],[0,1.52866]];
+function sq(w,h,r){
+  r=Math.min(r,Math.min(w,h)/2/1.52866);
+  const m=[(u,v)=>[w-u*r,v*r],(u,v)=>[w-v*r,h-u*r],(u,v)=>[u*r,h-v*r],(u,v)=>[v*r,u*r]];
+  let d='';
+  m.forEach((f,i)=>{
+    const q=K.map(([u,v])=>f(u,v).map(n=>n.toFixed(2)).join(' '));
+    d+=(i?'L':'M')+q[0]+'C'+q[1]+' '+q[2]+' '+q[3]+'L'+q[4]+'C'+q[5]+' '+q[6]+' '+q[7]+'C'+q[8]+' '+q[9]+' '+q[10];
+  });
+  return `path('${d}Z')`;
+}
+function shape(){
+  for(const t of ths)for(const el of t.children){
+    const w=el.offsetWidth,h=el.offsetHeight;if(!w)continue;
+    el.style.clipPath=el.style.webkitClipPath=sq(w,h,h*.2);
+  }
+}
+const ro=new ResizeObserver(shape);ro.observe(document.getElementById('frame'));
+
+function select(i){
+  cur=i;ths.forEach((t,k)=>t.classList.toggle('sel',k===i));
+  setTimeout(shape,220);
+}
+function play(i){
+  if(i!==cur||!v.getAttribute('src')){select(i);v.src=clips[i].src;v.poster=clips[i].poster}
+  v.currentTime=0;v.muted=false;
+  v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+}
+ths.forEach((t,i)=>t.addEventListener('click',()=>play(i)));
+document.getElementById('card').addEventListener('click',()=>{
+  v.pause();v.removeAttribute('src');v.load();select(0);v.poster=clips[0].poster;
+  document.body.classList.add('open');setTimeout(shape,50);
+});
+document.getElementById('cam').addEventListener('transitionend',shape);
+document.getElementById('close').addEventListener('click',()=>{document.body.classList.remove('open');v.pause()});
+v.addEventListener('click',()=>play(cur));
+}
+</script>
+</body>
+</html>
