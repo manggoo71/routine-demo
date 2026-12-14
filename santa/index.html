@@ -25,12 +25,8 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 #ts2{position:absolute;left:5.8%;top:33.5%;font:2.15cqw/1 "Courier New",monospace;color:#f2f2f2;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
 #ts{position:absolute;left:1.7%;top:4.5%;font:2.3cqw/1 "Courier New",monospace;color:#fff;letter-spacing:.02em;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
 .th{position:absolute;top:50.88%;width:19.65%;height:6.56%;padding:0;border:0;background:none;cursor:pointer}
-.th>*{position:absolute;inset:0}
-.ring{background:#fff;opacity:0}
-.gap{inset:.55cqw;background:#1f1f1f;opacity:0}
-.pic{background:center/cover no-repeat;transition:inset .2s}
-.th.sel .ring,.th.sel .gap{opacity:1}
-.th.sel .pic{inset:1.25cqw}
+.th svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.th .on{opacity:0}.th.sel .on{opacity:1}.th.sel .off{opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -42,8 +38,8 @@ video{width:100%;height:100%;object-fit:cover;display:block}
       <video id="v" playsinline webkit-playsinline preload="auto" poster="p1.jpg"></video>
       <div id="ts"></div>
     </div>
-    <button class="th sel" data-i="0" style="left:28.69%" aria-label="카메라 1"><span class="ring"></span><span class="gap"></span><span class="pic" style="background-image:url(p1.jpg)"></span></button>
-    <button class="th" data-i="1" style="left:51.58%" aria-label="카메라 2"><span class="ring"></span><span class="gap"></span><span class="pic" style="background-image:url(p2.jpg)"></span></button>
+    <button class="th sel" data-i="0" style="left:28.69%" aria-label="카메라 1"></button>
+    <button class="th" data-i="1" style="left:51.58%" aria-label="카메라 2"></button>
     <button id="close" class="hit" aria-label="닫기"></button>
   </div>
 </div>
@@ -54,7 +50,8 @@ const v=document.getElementById('v'),ts=document.getElementById('ts'),ths=[...do
 let cur=0;
 const p=n=>String(n).padStart(2,'0');
 const ts2=document.getElementById('ts2');
-const tick=()=>{const d=new Date();ts2.textContent=ts.textContent=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const T0=new Date(2026,11,25,1,2,17).getTime(),L0=Date.now();
+const tick=()=>{const d=new Date(T0+Date.now()-L0);ts2.textContent=ts.textContent=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
 tick();setInterval(tick,1000);
 
 // iOS-style continuous-curvature (G2) squircle clip path
@@ -69,17 +66,27 @@ function sq(w,h,r){
   });
   return `path('${d}Z')`;
 }
-function shape(){
-  for(const t of ths)for(const el of t.children){
-    const w=el.offsetWidth,h=el.offsetHeight;if(!w)continue;
-    el.style.clipPath=el.style.webkitClipPath=sq(w,h,h*.2);
-  }
+const VW=237,VH=172;
+function pathAt(o,r){
+  // squircle path inset by o, in viewBox units
+  const w=VW-2*o,h=VH-2*o;r=Math.min(r,Math.min(w,h)/2/1.52866);
+  const m=[(u,v)=>[o+w-u*r,o+v*r],(u,v)=>[o+w-v*r,o+h-u*r],(u,v)=>[o+u*r,o+h-v*r],(u,v)=>[o+v*r,o+u*r]];
+  let d='';
+  m.forEach((f,i)=>{const q=K.map(([u,v])=>f(u,v).map(n=>n.toFixed(2)).join(' '));
+    d+=(i?'L':'M')+q[0]+'C'+q[1]+' '+q[2]+' '+q[3]+'L'+q[4]+'C'+q[5]+' '+q[6]+' '+q[7]+'C'+q[8]+' '+q[9]+' '+q[10];});
+  return d+'Z';
 }
-const ro=new ResizeObserver(shape);ro.observe(document.getElementById('frame'));
+ths.forEach((t,i)=>{
+  const src=clips[i].poster;
+  t.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="none" aria-hidden="true">
+<defs><clipPath id="c${i}a"><path d="${pathAt(0,34)}"/></clipPath><clipPath id="c${i}b"><path d="${pathAt(12,24)}"/></clipPath></defs>
+<g class="off"><image href="${src}" x="0" y="0" width="${VW}" height="${VH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i}a)"/></g>
+<g class="on"><path d="${pathAt(0,34)}" fill="#fff"/><path d="${pathAt(5,30)}" fill="#1f1f1f"/>
+<image href="${src}" x="12" y="12" width="${VW-24}" height="${VH-24}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i}b)"/></g></svg>`;
+});
 
 function select(i){
   cur=i;ths.forEach((t,k)=>t.classList.toggle('sel',k===i));
-  setTimeout(shape,220);
 }
 function play(i){
   if(i!==cur||!v.getAttribute('src')){select(i);v.src=clips[i].src;v.poster=clips[i].poster}
@@ -89,9 +96,8 @@ function play(i){
 ths.forEach((t,i)=>t.addEventListener('click',()=>play(i)));
 document.getElementById('card').addEventListener('click',()=>{
   v.pause();v.removeAttribute('src');v.load();select(0);v.poster=clips[0].poster;
-  document.body.classList.add('open');setTimeout(shape,50);
+  document.body.classList.add('open');
 });
-document.getElementById('cam').addEventListener('transitionend',shape);
 document.getElementById('close').addEventListener('click',()=>{document.body.classList.remove('open');v.pause()});
 v.addEventListener('click',()=>play(cur));
 }
