@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="홈">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>My Home</title>
@@ -13,7 +13,7 @@
 html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #frame{position:absolute;left:50%;top:0;width:max(100vw,calc(100dvh*1206/2622));aspect-ratio:1206/2622;transform:translateX(-50%);overflow:hidden;container-type:inline-size}
 .scr{position:absolute;inset:0;background-size:100% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-#home{background-image:url(home_sa.jpg)}
+#home{background-image:url(home_sa.jpg?v=3)}
 #cam{background-image:url(cam_sa.jpg);opacity:0;transform:scale(.92);pointer-events:none}
 body.open #home{opacity:0;transform:scale(1.06)}
 body.open #cam{opacity:1;transform:none;pointer-events:auto}
@@ -35,7 +35,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
   <div id="home" class="scr"><div id="ts2"></div><button id="card" class="hit" aria-label="카메라 열기"></button></div>
   <div id="cam" class="scr">
     <div id="vbox">
-      <video id="v" playsinline webkit-playsinline preload="auto" poster="p1.jpg"></video>
+      <video id="v" playsinline webkit-playsinline preload="auto" poster="p1.jpg?v=3"></video>
       <div id="ts"></div>
     </div>
     <button class="th sel" data-i="0" style="left:28.69%" aria-label="카메라 1"></button>
@@ -45,7 +45,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 </div>
 <script>
 {
-const clips=[{src:'v1.mp4',poster:'p1.jpg'},{src:'v2.mp4',poster:'p2.jpg'}];
+const clips=[{src:'v1.mp4?v=3',poster:'p1.jpg?v=3'},{src:'v2.mp4?v=3',poster:'p2.jpg?v=3'}];
 const v=document.getElementById('v'),ts=document.getElementById('ts'),ths=[...document.querySelectorAll('.th')];
 let cur=0;
 const p=n=>String(n).padStart(2,'0');
