@@ -61,6 +61,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .k.now{background:var(--am2);color:var(--amt)}.k.on{background:var(--te2);color:var(--tet)}.k.no{background:var(--re2);color:var(--ret)}.k.fx{cursor:default}
 .jn{display:flex;justify-content:center;align-items:center;min-height:30px;font-size:14.5px;font-weight:700;color:var(--mut)}.jn button{min-height:44px;margin:-4px 0;padding:0 16px;display:flex;align-items:center;gap:5px;color:var(--ac);font-weight:750}.jn svg{width:15px;height:15px}.jn.gap{min-height:10px}
 .add{display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;width:100%;min-height:52px;padding:0 14px;margin-top:8px;color:light-dark(#4b4f60,#c6cad8);font-weight:700;background:light-dark(#e5e7ee,#31343f)}.add svg{width:18px;height:18px;opacity:.75}
+#cb .row+.row{margin-top:8px}.q2{padding:14px 0 6px}.q2 p{padding:0 8px 8px;font-size:15px;font-weight:700;color:var(--mut)}.q2 .seg button{font-size:15px}
 /* 떠 있는 패널 */
 .pf{position:absolute;left:10px;right:10px;bottom:calc(10px + var(--sab));z-index:3;filter:drop-shadow(0 8px 22px var(--sh));pointer-events:none}
 #pn{--card:light-dark(#fff,#24262f);--in:light-dark(#f3f4f8,#343743);background:var(--card);pointer-events:auto}
@@ -277,7 +278,7 @@ function verdict(R,q){R=eff(R);const run=q.log.filter(e=>e.r==='run'),el=q.log.f
  const moved=(q.seg[key(s)]||[]).length>1;
  return{ok:'n',why:s.hold?(moved?`${dur(s.hold)}을 채우기 전에 바뀌어서 시작하지 않아요.`:`이미 오래 이어진 상태라 새로 시작하지 않아요. ${dur(s.hold)}이 되는 순간에만 시작해요.`):moved?`‘${ro_(lab(s))}’ 바뀌는 순간이 없어서 시작하지 않아요.`:`이미 ‘${lab(s)}’인 상태는 시작이 아니에요. 바뀌는 순간에만 시작해요.`}}
 /* ---------- 한 문장 요약 ---------- */
-const mom=c=>c.k==='at'?`${ptG(c.at,c.ats)} 되는 순간`:c.k==='btn'?'버튼을 누르는 순간':c.hold?`${parts(c)[0]} ${dur(c.hold)} 동안 ${parts(c)[3]?parts(c)[3]+'는':lab(c)+'인'} 순간`:parts(c)[0]+' '+parts(c)[1].replace(/면$/,'는')+' 순간';
+const mom=c=>c.k==='at'?`${ptG(c.at,c.ats)} 되는 순간`:c.k==='btn'?'버튼을 누르는 순간':c.hold?`${parts(c)[0]} ${dur(c.hold)}째 ${parts(c)[3]?parts(c)[3]+'는':lab(c)+'인'} 순간`:parts(c)[0]+' '+parts(c)[1].replace(/면$/,'는')+' 순간';
 /* 조건이 맞을 때 / 안 맞을 때를 실제 조건 이름으로 */
 const hasC=R=>R.checks.length+(R.excl||[]).length>0;
 const whenT=(R,ok)=>{const x=R.excl||[],l=[...R.checks,...x];if(l.length>1||(l[0]&&isSig(l[0])&&l[0].hold))return l.length>1?(R.any?(ok?'하나라도 맞으면':'모두 안 맞으면'):(ok?'조건이 모두 맞으면':'하나라도 안 맞으면')):(ok?'조건이 맞으면':'조건이 안 맞으면');
@@ -285,7 +286,7 @@ const whenT=(R,ok)=>{const x=R.excl||[],l=[...R.checks,...x];if(l.length>1||(l[0
 function summary(R){if(!R.starts.length)return'';R=eff(R);const rs=R.checks.filter(c=>c.k==='range'),sc=R.checks.filter(isSig),one=R.starts.length===1?R.starts[0]:null,ck=R.any?R.checks:sc;let s='';
  const dy=[...R.starts,...rs].find(c=>c.days&&c.days!=='매일');if(dy)s+=dy.days+' ';
  if(rs.length&&!R.any)s+=rs.map(rng).join(', ')+' 사이에 ';
- const all=()=>{const l=R.starts,z=l[l.length-1],h=c=>c.hold?dur(c.hold)+' 동안 ':'';return l.slice(0,-1).map(c=>st(c,'go',h(c))).join(' ')+' '+(parts(z)[3]?`${parts(z)[0]} ${h(z)}${parts(z)[3]}게 되`:`${parts(z)[0]} ${lab(z)}이 되`)};
+ const all=()=>{const l=R.starts,z=l[l.length-1],h=c=>c.hold?dur(c.hold)+' 동안 ':'';return l.slice(0,-1).map(c=>st(c,'go',h(c))).join(' ')+' '+(parts(z)[3]?`${parts(z)[0]} ${h(z)}${parts(z)[3]}${parts(z)[3].endsWith('않')?'은':'는'} 상태가 되`:`${parts(z)[0]} ${lab(z)}인 상태가 되`)};
  if(ck.length){s+=R.sAll?all()+'는 순간, ':one?(one.k==='at'?ptL(one.at,one.ats)+'에 ':one.hold?st(one,'go',dur(one.hold)+' 동안 ')+' ':mom(one)+', '):R.starts.map(mom).join(' 또는 ')+', ';
   s+=ck.map((c,i)=>c.k==='range'?rng(c)+(i<ck.length-1?'이거나':'이면'):i<ck.length-1?st(c,R.any?'na':'go',c.hold?dur(c.hold)+' 넘게 ':''):st(c,c.hold?'past':'if',c.hold?dur(c.hold)+' 넘게 ':'')).join(' ')}
  else s+=R.sAll?all()+'면':one?natS(one):R.starts.map(mom).join(' 또는 ')+',';
@@ -395,10 +396,14 @@ const stepRow=(s,g,i)=>{const a=s.t==='act'?[actT(s),'']:s.t==='delay'?[dur(s.n)
 const addB=(t,d,a)=>`<button class="add sq" data-r="17" data-do="${d}" data-a="${a}">${ic('plus')}${t}</button>`;
 const seg=(o,v,d)=>`<div class="seg sq" data-r="16">${o.map(([k,t])=>`<button class="sq" data-r="13" data-do="${d}" data-a="${k}" aria-pressed="${String(k)===String(v)}">${t}</button>`).join('')}</div>`;
 const tog=(t,s,on,d)=>`<button class="tg" role="switch" aria-checked="${!!on}" data-do="${d}"><span>${t}${s?`<small>${s}</small>`:''}</span><span class="sw sq" data-r="pill"></span></button>`;
-function conds(r){const st=[...r.checks.map((c,i)=>[c,'checks',i]),...(r.excl||[]).map((c,i)=>[c,'excl',i])],h=[];
- st.forEach(([c,g,i],n)=>{if(n)h.push(jn(g==='checks'&&r.any?'또는':'그리고',r.adv&&g==='checks'?'any':''));h.push(row(c,g,i))});
- r.starts.forEach((c,i)=>{if(i)h.push(jn(r.sAll?'그리고':'또는','sall'));else if(st.length)h.push('<div class="jn gap"></div>');h.push(row(c,'starts',i))});
- if((st.length)&&!r.starts.length)h.push('<p class="tip">언제 시작할지 아직 없어요. 하나를 ‘되는 순간’으로 바꾸거나 새 조건을 추가해 주세요.</p>');return h.join('')}
+/* 줄 순서는 추가한 순서 그대로. 종류를 바꿔도 자리를 옮기지 않음 (작동에는 영향 없음) */
+const cAll=r=>[...r.checks.map((c,i)=>[c,'checks',i]),...(r.excl||[]).map((c,i)=>[c,'excl',i]),...r.starts.map((c,i)=>[c,'starts',i])];
+const ordr=r=>{const l=cAll(r).map(x=>x[0].uid),o=(r.ord||[]).filter(u=>l.includes(u));r.ord=[...o,...l.filter(u=>!o.includes(u))];for(const g of['checks','excl','starts'])r[g]?.sort((a,b)=>r.ord.indexOf(a.uid)-r.ord.indexOf(b.uid));return r};
+const ask2=(t,o,v,d)=>`<div class="q2"><p>${t}</p>${seg(o,v,d)}</div>`;
+function conds(r){ordr(r);const h=cAll(r).sort((a,b)=>r.ord.indexOf(a[0].uid)-r.ord.indexOf(b[0].uid)).map(x=>row(...x)),n=r.starts.length,m=r.checks.length;
+ if(n>1)h.push(ask2(`되는 순간이 ${n}개예요`,[[0,'하나라도 되면'],[1,'모두 맞으면']],r.sAll?1:0,'sall'));
+ if(m>1&&(r.adv||r.any))h.push(ask2(`상태 조건이 ${m}개예요`,[[0,'모두 맞으면'],[1,'하나라도 맞으면']],r.any?1:0,'any'));
+ if(m+(r.excl||[]).length&&!n)h.push('<p class="tip">언제 시작할지 아직 없어요. 하나를 ‘되는 순간’으로 바꾸거나 새 조건을 추가해 주세요.</p>');return h.join('')}
 const modeP={single:'<path d="M4 12h56" stroke="var(--ac)" stroke-width="9"/><circle cx="34" cy="30" r="5" fill="none" stroke="var(--mut)" stroke-width="2"/>',restart:'<path d="M4 12h28" stroke="var(--ac)" stroke-width="9" opacity=".35"/><path d="M34 12h46" stroke="var(--ac)" stroke-width="9"/><circle cx="34" cy="30" r="5" fill="var(--am)"/>',queued:'<path d="M4 12h34M44 12h34" stroke="var(--ac)" stroke-width="9"/><circle cx="24" cy="30" r="5" fill="var(--am)"/>'};
 function drawEd(){const r=R(),two=hasC(r),long=r.acts.some(s=>['delay','until','rep'].includes(s.t)),pos={};document.querySelectorAll('#cb [data-u]').forEach(e=>pos[e.dataset.u]=e.getBoundingClientRect().top);
  const y=$('#el').scrollTop;$('#tt').textContent=E.id==null&&!E.rec?'새 루틴':r.name;
@@ -465,7 +470,7 @@ const readT=()=>{const c=sheet?.c;if(c)for(const k of['at','a','b']){const v=$('
 const toast=(t,u)=>{const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-do="undo">되돌리기</button>':''}`;round();e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),u?4500:2200)};
 const gi=a=>{const[g,i]=a.split(':');return[g,+i]};
 const go=v=>{document.documentElement.dataset.v=v;$('#app').dataset.v=v;$('#edit').inert=v!=='edit';$('#home').inert=v==='edit'};
-const start=(r,x)=>{E={r:clone({...mk('',{}),...r}),id:null,rec:null,...x};E.was=JSON.stringify(E.r);S={sel:0,custom:null};play=true;aiText='';lastS='';$('#el').scrollTop=0;go('edit');drawEd()};
+const start=(r,x)=>{E={r:clone({...mk('',{}),...r}),id:null,rec:null,...x};ordr(E.r);E.was=JSON.stringify(E.r);S={sel:0,custom:null};play=true;aiText='';lastS='';$('#el').scrollTop=0;go('edit');drawEd()};
 const autoName=r=>{const a=r.acts[0],c=r.starts[0];return`${c?natS(c):'루틴'} ${a?.a?(AN[a.a]?AN[a.a][0]:an(a.a)+(a.t==='act'?(a.v?' 켜기':' 끄기'):'')):''}`.trim().slice(0,30)};
 const put=n=>{const r=E.r;r.name=n;if(E.id!=null)L.mine[E.id]={...r,on:r.on!==false};else{L.mine.unshift({...r,on:true});if(E.rec!=null)L.rec.splice(E.rec,1)}store();shut();go('home');drawHome();$('#hl').scrollTop=0;toast('저장했어요')};
 /* ---------- 누르기 ---------- */
@@ -477,7 +482,7 @@ const DO={
  rm:()=>{const i=E.id,x=L.mine.splice(i,1)[0];store();go('home');drawHome();undoS={i,x};toast('루틴을 삭제했어요',true)},
  undo:()=>{if(undoS?.x){L.mine.splice(undoS.i,0,undoS.x);store();drawHome()}else if(typeof undoS==='string'&&E){E.r=JSON.parse(undoS);S.custom=null;S.sel=0;drawEd()}undoS=null;$('#toast').classList.remove('on')},
  adv:()=>{const r=R(),used=r.excl.length||r.els.length||r.any||r.acts.some(s=>s.t!=='act');edit(r=>{r.adv=!r.adv;if(!r.adv){r.excl=[];r.els=[];r.any=false;r.mode='single';r.acts=r.acts.filter(s=>s.t==='act')}},r.adv&&used?'고급 기능을 뺐어요':null)},
- any:()=>edit(r=>r.any=!r.any),sall:()=>edit(r=>r.sAll=!r.sAll),mode:a=>edit(r=>r.mode=a),
+ any:a=>edit(r=>r.any=a==='1'),sall:a=>edit(r=>r.sAll=a==='1'),mode:a=>edit(r=>r.mode=a),
  cyc:a=>{const[g,i]=gi(a);edit(r=>{const c=r[g][i];if(c.k==='range'){if(g==='excl'){r.excl.splice(i,1);c.start=false;r.checks.unshift(c)}else if(!c.start)c.start=true;else if(r.adv){r.checks.splice(i,1);c.start=false;r.excl.push(c)}else c.start=false;return}
   if(multi(c)&&g==='checks'&&r.adv&&c.want){c.want=false;return}if(multi(c))c.want=true;const o=['starts','checks'],to=o[(o.indexOf(g)+1)%o.length];r[g].splice(i,1);r[to].push(c)})},
  up:a=>{const[g,i]=gi(a);edit(r=>{[r[g][i-1],r[g][i]]=[r[g][i],r[g][i-1]]})},
