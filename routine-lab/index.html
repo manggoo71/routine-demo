@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="루틴">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>루틴 실험실</title>
-<meta name="claude:search" content="스마트홈 루틴 앱 시안. 루틴 목록에서 하나를 열어 조건 뒤의 말(되는 순간, 상태일 때만)을 눌러 바꾸면 문장처럼 읽히고, 언제 실행되는지 시간선과 예시 상황으로 보여준다. 고급 기능에는 아닐 때, 그렇지 않으면, 기다리기, 반복이 있다. 회색 바탕에 흰 카드. 자동화 만들기, routine builder.">
+<meta name="claude:search" content="스마트홈 루틴 앱 시안. 루틴 목록에서 하나를 열어 조건 뒤의 말(되는 순간, 상태일 때만)을 눌러 바꾸면 문장처럼 읽히고, 언제 실행되는지 시간선과 예시 상황으로 보여준다. 고급 기능에는 기다리기, 반복이 있다. 회색 바탕에 흰 카드. 자동화 만들기, routine builder.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -96,7 +96,7 @@ dialog::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22
 .nt{padding:10px 8px 0;font-size:14.5px;color:var(--mut);font-weight:500}
 #toast{position:fixed;left:50%;bottom:calc(28px + var(--sab));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:0 18px;min-height:50px;display:flex;align-items:center;gap:14px;z-index:20;font-size:15px;font-weight:700;width:max-content;max-width:calc(100% - 32px);transition:opacity .25s,transform .35s var(--e);opacity:0;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{min-height:44px;color:light-dark(#b9b0ff,#5546e0);font-weight:800;white-space:nowrap}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--rail);padding:3px}.seg button{min-height:46px;text-align:center;font-weight:700;color:var(--mut);padding:2px 6px}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink)}
-.dy{height:46px;background:var(--card);text-align:center;font-weight:700;font-size:15px;color:var(--mut)}.dy[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.wh{padding:6px 8px 0;font-size:14.5px;font-weight:600;color:var(--mut)}.br{padding:6px 8px 10px;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.4}.add.g{background:none;text-wrap:balance;color:var(--mut)}.dy{height:46px;background:var(--card);text-align:center;font-weight:700;font-size:15px;color:var(--mut)}.dy[aria-pressed=true]{background:var(--ac);color:var(--on)}
 </style>
 <div id="app" data-v="home">
 <div class="pg" id="home"><div class="ht"><h1>루틴</h1><button class="sb sq" data-r="15" data-do="new" aria-label="루틴 만들기"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><main class="sc" id="hl"></main></div>
@@ -117,7 +117,7 @@ function sqPath(w,h,r,ox=0,oy=0){const L=[],P=(x,y)=>L.push((ox+x).toFixed(2)+' 
 const ro=new ResizeObserver(es=>{for(const e of es){const el=e.target,w=el.offsetWidth,h=el.offsetHeight;if(w&&h){const r=el.dataset.r||'22';el.style.clipPath=`path("${sqPath(w,h,r==='pill'?r:+r)}")`}}});
 const seen=new WeakSet(),round=()=>document.querySelectorAll('.sq').forEach(e=>{if(!seen.has(e)){seen.add(e);ro.observe(e,{box:'border-box'})}});
 /* ---------- 아이콘 ---------- */
-const IC={door:'M6 21V4h11v17M4 21h16M13.5 12.5v.5',window:'M4 4h16v16H4zM12 4v16M4 12h16',motion:'M12 6.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6M9 21l2-6-2.5-2 1-5 3 .3 2 3 2.5 1M11 15l3 2 1 4M6 13l.7-3.6 3-1.4',bulb:'M9 18h6M10 21h4M8.5 15c-2-1.4-3-3.200-3-5.300A6.500 6.500 0 0 1 12 3.300a6.500 6.500 0 0 1 6.500 6.400c0 2.100-1 3.900-3 5.300z',tv:'M3 5h18v12H3zM8 21h8',ac:'M3 5h18v7H3zM7 9h10M7 16c0 2-2 2-2 4M12 16v4M17 16c0 2 2 2 2 4',temp:'M12 14V5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0zM16 6h4M16 10h3',btn:'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z',wash:'M5 3h14v18H5zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 6h2',person:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c.5-4.500 3.500-7 8-7s7.500 2.500 8 7',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',range:'M4 12h16M4 8v8M20 8v8',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4',spk:'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6',vac:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4M7 16h10',wait:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',rep:'M4 11a7 7 0 0 1 12-4l3 3M20 13a7 7 0 0 1-12 4l-3-3M19 5v5h-5M5 19v-5h5',up:'M6 15l6-6 6 6',ud:'M8 10l4-4 4 4M8 14l4 4 4-4',undo:'M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3',plus:'M12 5v14M5 12h14',swap:'M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4',back:'M15 5l-7 7 7 7',ok:'M5 12.500l4.500 4.500L19 7',x:'M6 6l12 12M18 6 6 18',go:'M9 5l7 7-7 7',play:'M8 5.500v13l10.500-6.500z'};
+const IC={door:'M6 21V4h11v17M4 21h16M13.5 12.5v.5',window:'M4 4h16v16H4zM12 4v16M4 12h16',motion:'M12 6.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6M9 21l2-6-2.5-2 1-5 3 .3 2 3 2.5 1M11 15l3 2 1 4M6 13l.7-3.6 3-1.4',bulb:'M9 18h6M10 21h4M8.5 15c-2-1.4-3-3.200-3-5.300A6.500 6.500 0 0 1 12 3.300a6.500 6.500 0 0 1 6.500 6.400c0 2.100-1 3.900-3 5.300z',tv:'M3 5h18v12H3zM8 21h8',ac:'M3 5h18v7H3zM7 9h10M7 16c0 2-2 2-2 4M12 16v4M17 16c0 2 2 2 2 4',blind:'M4 4h16M6 4v13h12V4M6 8h12M6 12h12M12 17v3',temp:'M12 14V5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0zM16 6h4M16 10h3',btn:'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z',wash:'M5 3h14v18H5zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 6h2',person:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c.5-4.500 3.500-7 8-7s7.500 2.500 8 7',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',range:'M4 12h16M4 8v8M20 8v8',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4',spk:'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6',vac:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4M7 16h10',wait:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',rep:'M4 11a7 7 0 0 1 12-4l3 3M20 13a7 7 0 0 1-12 4l-3-3M19 5v5h-5M5 19v-5h5',up:'M6 15l6-6 6 6',ud:'M8 10l4-4 4 4M8 14l4 4 4-4',undo:'M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3',plus:'M12 5v14M5 12h14',swap:'M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4',back:'M15 5l-7 7 7 7',ok:'M5 12.500l4.500 4.500L19 7',x:'M6 6l12 12M18 6 6 18',go:'M9 5l7 7-7 7',play:'M8 5.500v13l10.500-6.500z'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 /* ---------- 말 만들기 ---------- */
 const fin=s=>{const c=s.charCodeAt(s.length-1);return c>=44032&&c<=55203?(c-44032)%28:0};
@@ -134,19 +134,24 @@ const D={door:{n:'현관문',i:'door',...op('현관문이')},win:{n:'거실 창�
  'm:any':{n:'가족 중 누구든',s:'가족',i:'person',l:['집에 있음','모두 외출'],on:['누군가','집에 도착하면','집에 도착해요','집에 있','집에 도착할'],off:['가족이','모두 나가면','모두 나가요','모두 나가 있','모두 나갈']},
  'm:me':{n:'나',i:'person',l:['집에 있음','외출'],on:['내가','집에 도착하면','집에 도착해요','집에 있','집에 도착할'],off:['내가','집을 나가면','집을 나가요','집에 없','집을 나갈']},
  'm:fam':{n:'다른 가족',i:'person',l:['집에 있음','외출'],on:['다른 가족이','집에 도착하면','집에 도착해요','집에 있','집에 도착할'],off:['다른 가족이','집을 나가면','집을 나가요','집에 없','집을 나갈']}};
-const DEV=['door','win','mot','light','hall','tv','ac','wash','slp'],MEM=['m:any','m:me','m:fam'];
-const isSig=c=>c.k==='sig'||c.k==='temp',key=c=>c.k==='temp'?'t:'+c.deg:c.k==='btn'?'btn':c.id;
-const lab=c=>c.k==='temp'?`${c.deg}° ${c.want?'이상':'미만'}`:D[c.id].l[c.want?0:1];
-const parts=c=>c.k==='temp'?['거실 온도가',`${c.deg}° ${c.want?'이상':'미만'}이 되면`,`${c.deg}° ${c.want?'이상':'미만'}이 돼요`,null,`${c.deg}° ${c.want?'이상':'미만'}이 될`]:D[c.id][c.want?'on':'off'];
+/* 상태가 셋 이상인 기기: 값마다 따로 두고, '아닐 때'는 나머지 상태 전부를 뜻함 */
+const BL=[['bl:open','완전히 열림','완전히','열리','열려'],['bl:part','일부만 열림','일부만','열리','열려'],['bl:close','완전히 닫힘','완전히','닫히','닫혀']];
+for(const[k,l,a,e,o]of BL)D[k]={n:'거실 블라인드',s:'블라인드',i:'blind',m:BL,l:[l,l+' 아님'],on:['거실 블라인드가',`${a} ${e}면`,`${a} ${o}요`,`${a} ${o} 있`,`${a} ${e==='열리'?'열릴':'닫힐'}`],off:['거실 블라인드가',`${a} ${o} 있지 않게 되면`,`${a} ${o} 있지 않게 돼요`,`${a} ${o} 있지 않`,`${a} ${o} 있지 않게 될`]};
+const CO=[['co:warm','전구색'],['co:white','흰색'],['co:blue','파란색'],['co:red','빨간색']];
+for(const[k,l]of CO)D[k]={n:'거실 불 색',i:'bulb',m:CO,l:[l,l+' 외의 색'],on:['거실 불 색이',l+'으로 바뀌면',l+'으로 바뀌어요',null,l+'으로 바뀔'],off:['거실 불 색이',l+' 외의 색으로 바뀌면',l+' 외의 색으로 바뀌어요',null,l+' 외의 색으로 바뀔']};
+const DEV=['door','win','bl:close','mot','light','co:warm','hall','tv','ac','wash','slp'],MEM=['m:any','m:me','m:fam'];
+const isSig=c=>c.k==='sig'||c.k==='temp',un=c=>c.br?'%':'°',nn=c=>c.br?'거실 불 밝기':'거실 온도',key=c=>c.k==='temp'?(c.br?'b:':'t:')+c.deg:c.k==='btn'?'btn':c.id;
+const lab=c=>c.k==='temp'?`${c.deg}${un(c)} ${c.want?'이상':'미만'}`:D[c.id].l[c.want?0:1];
+const parts=c=>c.k==='temp'?[nn(c)+'가',`${c.deg}${un(c)} ${c.want?'이상':'미만'}이 되면`,`${c.deg}${un(c)} ${c.want?'이상':'미만'}이 돼요`,null,`${c.deg}${un(c)} ${c.want?'이상':'미만'}이 될`]:D[c.id][c.want?'on':'off'];
 const F1={if:'으면',so:'어서',now:'어요',go:'고',na:'거나',past:'었으면',was:'었어요'},F2={if:'이면',so:'이어서',now:'이에요',go:'이고',na:'이거나',past:'이었으면',was:'이었어요'};
-const st=(c,f,h='')=>{const p=parts(c);return p[0]+' '+h+(p[3]?p[3]+F1[f]:lab(c)+F2[f])};
+const st=(c,f,h='')=>{const p=parts(c);return p[0]+' '+h+(p[3]?p[3]+(p[3].endsWith('않')?F1[f].replace(/^어/,'아').replace(/^었/,'았'):F1[f]):lab(c)+F2[f])};
 const inv_=c=>({...c,want:!c.want,hold:0});
 /* 일출·일몰은 서울 겨울 기준 예시 시각 */
 const SUN={rise:['일출',467],set:['일몰',1042]};
 const ptL=(t,u)=>u?SUN[u.k][0]+(u.o?` ${dur(Math.abs(u.o))} ${u.o<0?'전':'후'}`:''):fmt(t),ptT=(t,u)=>u?mod(SUN[u.k][1]+(u.o||0)):t,ptG=(t,u)=>u?ga(ptL(t,u)):tga(t);
 const rng=c=>ptL(c.a,c.as)+'~'+ptL(c.b,c.bs);
-const title=c=>c.k==='at'?ptL(c.at,c.ats):c.k==='range'?rng(c):c.k==='btn'?'스마트 버튼':c.k==='temp'?'거실 온도':D[c.id].n;
-const icon=c=>c.k==='at'?'clock':c.k==='range'?'range':c.k==='btn'?'btn':c.k==='temp'?'temp':D[c.id].i;
+const title=c=>c.k==='at'?ptL(c.at,c.ats):c.k==='range'?rng(c):c.k==='btn'?'스마트 버튼':c.k==='temp'?nn(c):D[c.id].n;
+const icon=c=>c.k==='at'?'clock':c.k==='range'?'range':c.k==='btn'?'btn':c.k==='temp'?(c.br?'bulb':'temp'):D[c.id].i;
 /* 모든 기기에 똑같이 쓰는 공통 문구 */
 const common=(c,role)=>{const d=c.days&&c.days!=='매일'?c.days+' · ':'';
  if(c.k==='at')return d+'이 시각이 되면 시작';if(c.k==='btn')return '누르면 시작';
@@ -210,7 +215,7 @@ function sim(R,sig0,T0,T1){R=eff(R);
  return{log,dots,runs,seg}}
 /* ---------- 보여줄 시간 범위와 대표 상황 ---------- */
 /* '그리고'로 묶인 순간 중 버튼·시각이 있으면, 나머지는 그때 확인할 상태로 본다 */
-const eff=R=>{if(!R.sAll||R.starts.length<2)return R.sAll?{...R,sAll:false}:R;const ev=R.starts.filter(c=>!isSig(c));if(!ev.length)return R;return{...R,sAll:ev.length>1,starts:ev,checks:[...R.starts.filter(isSig),...R.checks]}};
+const eff=R=>{if((R.els||[]).length&&!R.sAll&&!(R.checks.length+(R.excl||[]).length))R={...R,els:[]};if(!R.sAll||R.starts.length<2)return R.sAll?{...R,sAll:false}:R;const ev=R.starts.filter(c=>!isSig(c));if(!ev.length)return R;return{...R,sAll:ev.length>1,starts:ev,checks:[...R.starts.filter(isSig),...R.checks]}};
 const steps_=R=>[...R.acts,...(R.els||[])];
 const span=R=>steps_(R).reduce((a,s)=>a+(s.t==='delay'?s.n:s.t==='until'?s.max:s.t==='rep'?s.n*3:0),0);
 function win(R){const r=R.checks.find(c=>c.k==='range')||(R.excl||[]).find(c=>c.k==='range'),at=R.starts.find(c=>c.k==='at'),h=Math.max(0,...allC(R).map(c=>c.hold||0)),need=Math.max(120,(h+span(R))*2.4);let a,b;
@@ -257,6 +262,10 @@ function verdict(R,q){R=eff(R);const run=q.log.filter(e=>e.r==='run'),el=q.log.f
  return{ok:'n',why:s.hold?(moved?`${dur(s.hold)}을 채우기 전에 바뀌어서 시작하지 않아요.`:`이미 오래 이어진 상태라 새로 시작하지 않아요. ${dur(s.hold)}이 되는 순간에만 시작해요.`):moved?`‘${ro_(lab(s))}’ 바뀌는 순간이 없어서 시작하지 않아요.`:`이미 ‘${lab(s)}’인 상태는 시작이 아니에요. 바뀌는 순간에만 시작해요.`}}
 /* ---------- 한 문장 요약 ---------- */
 const mom=c=>c.k==='at'?`${ptG(c.at,c.ats)} 되는 순간`:c.k==='btn'?'버튼을 누르는 순간':c.hold?`${parts(c)[0]} ${dur(c.hold)} 동안 ${parts(c)[3]?parts(c)[3]+'는':lab(c)+'인'} 순간`:parts(c)[0]+' '+parts(c)[1].replace(/면$/,'는')+' 순간';
+/* 조건이 맞을 때 / 안 맞을 때를 실제 조건 이름으로 */
+const hasC=R=>R.checks.length+(R.excl||[]).length>0;
+const whenT=(R,ok)=>{const x=R.excl||[],l=[...R.checks,...x];if(l.length>1||(l[0]&&isSig(l[0])&&l[0].hold))return l.length>1?(R.any?(ok?'하나라도 맞으면':'모두 안 맞으면'):(ok?'조건이 모두 맞으면':'하나라도 안 맞으면')):(ok?'조건이 맞으면':'조건이 안 맞으면');
+ const c=l[0];if(!c)return'';if(c.k==='range')return ok!==x.includes(c)?rng(c)+' 사이면':'그 밖의 시간이면';return st(ok!==x.includes(c)?c:inv_(c),'if')};
 function summary(R){if(!R.starts.length)return'';R=eff(R);const rs=R.checks.filter(c=>c.k==='range'),sc=R.checks.filter(isSig),one=R.starts.length===1?R.starts[0]:null,ck=R.any?R.checks:sc;let s='';
  const dy=[...R.starts,...rs].find(c=>c.days&&c.days!=='매일');if(dy)s+=dy.days+' ';
  if(rs.length&&!R.any)s+=rs.map(rng).join(', ')+' 사이에 ';
@@ -267,7 +276,7 @@ function summary(R){if(!R.starts.length)return'';R=eff(R);const rs=R.checks.filt
  s+=(R.acts.length?' '+stepsT(R.acts)+'.':' …');
  const f=rs.find(c=>c.start),z=R.starts.find(isSig);if(f&&z)s+=` ${ptL(f.a,f.as)}에 이미 ${st(z,'if')} 그때도 실행해요.`;
  if((R.excl||[]).length)s+=' 단, '+R.excl.map(c=>c.k==='range'?rng(c)+'이면':st(c,c.hold?'past':'if',c.hold?dur(c.hold)+' 넘게 ':'')).join(' 또는 ')+' 빼요.';
- if((R.els||[]).length)s+=` 조건이 맞지 않으면 대신 ${stepsT(R.els)}.`;if(R.once)s+=' 하루에 한 번만 해요.';return s}
+ if((R.els||[]).length)s+=` ${whenT(R,false)} 대신 ${stepsT(R.els)}.`;if(R.once)s+=' 하루에 한 번만 해요.';return s}
 /* ---------- 예시 ---------- */
 let uid=1;const id=c=>({uid:'c'+uid+++Math.random().toString(36).slice(2,6),...c});
 const sg=(i,want=true,hold=0)=>id({k:'sig',id:i,want,hold}),rg=(a,b,start=false)=>id({k:'range',a:a*60,b:b*60,start,days:'매일'}),at=(h,m=0)=>id({k:'at',at:h*60+m,days:'매일'}),ac=(a,v)=>({t:'act',a,v});
@@ -278,11 +287,12 @@ const SEED=()=>({mine:[
  mk('자기 전 문단속',{starts:[sg('door')],checks:[rg(23,6,true)],acts:[ac('noti')]})],
 rec:[
  mk('아침 9시에 문 확인하기',{starts:[at(9)],checks:[sg('door')],acts:[ac('noti')]}),
+ mk('해가 지면 블라인드 확인하기',{adv:true,starts:[id({k:'at',at:1042,ats:{k:'set',o:0},days:'매일'})],checks:[sg('bl:close',false)],acts:[ac('noti')]}),
  mk('집에 왔는데 더우면 에어컨 켜기',{starts:[sg('m:any')],checks:[id({k:'temp',deg:28,want:true,hold:0})],acts:[ac('ac',true)]}),
  mk('아무도 없으면 복도 불 끄기',{starts:[sg('mot',false,10)],checks:[sg('hall')],acts:[ac('hall',false)]}),
  mk('환기하는 동안 에어컨 멈추기',{adv:true,starts:[sg('win',true,3)],checks:[sg('ac')],acts:[ac('ac',false),{t:'until',c:sg('win',false),max:60},{t:'restore',a:'ac'}]}),
  mk('버튼 하나로 켜고 끄기',{adv:true,starts:[id({k:'btn'})],checks:[sg('light',false)],acts:[ac('light',true)],els:[ac('light',false)]}),
- mk('빨래 끝나면 알리고, 잘 때는 조용히',{adv:true,starts:[sg('wash',false)],excl:[sg('slp')],acts:[ac('spk')],els:[ac('noti')]}),
+ mk('빨래 끝나면 알리고, 잘 때는 조용히',{adv:true,starts:[sg('wash',false)],checks:[sg('slp',false)],acts:[ac('spk')],els:[ac('noti')]}),
  mk('지나다니는 동안 복도 불 켜 두기',{adv:true,starts:[sg('mot')],acts:[ac('hall',true),{t:'delay',n:10},ac('hall',false)],mode:'restart'}),
  mk('창문 닫을 때까지 알려주기',{adv:true,starts:[sg('win',true,10)],checks:[sg('ac')],acts:[{t:'rep',n:10,c:sg('win',false),a:'noti'}]})]});
 /* ---------- 상태 ---------- */
@@ -290,6 +300,10 @@ let L=null,E=null,S={sel:0,custom:null},sheet=null,play=true,cache={},undoS=null
 const clone=o=>JSON.parse(JSON.stringify(o)),R=()=>E.r;
 try{L=JSON.parse(localStorage.getItem('rl2')||'null')}catch{}
 if(!L?.mine){L=SEED();L.mine.forEach(r=>r.on=true)}
+/* 상태가 둘뿐인 기기의 '아닐 때'는 반대 상태와 같으므로 '상태일 때만'으로 바꿔 저장 */
+for(const r of[...L.mine,...L.rec])if(r.excl?.length&&!r.any){r.checks.push(...r.excl.filter(c=>isSig(c)&&!c.hold).map(inv_));r.excl=r.excl.filter(c=>!isSig(c)||c.hold)}
+const multi=c=>c.k==='sig'&&!!D[c.id].m;
+{const n='해가 지면 블라인드 확인하기';if(![...L.mine,...L.rec].some(r=>r.name===n))L.rec.splice(1,0,SEED().rec.find(r=>r.name===n))}
 const store=()=>{try{localStorage.setItem('rl2',JSON.stringify(L))}catch{}};
 const calc=()=>{const j=JSON.stringify(R());if(cache.j!==j){const k=cases(R()),o={y:0,e:1,n:2};k.list=k.list.map((c,i)=>[c,i]).sort((a,b)=>o[a[0].ok]-o[b[0].ok]||a[1]-b[1]).map(x=>x[0]);const y=k.list.filter(c=>c.ok!=='n').slice(0,3);k.list=[...y,...k.list.filter(c=>c.ok==='n').slice(0,5-y.length)];cache={j,...k}}return cache};
 const curCase=()=>S.custom||calc().list[S.sel]||calc().list[0];
@@ -308,7 +322,7 @@ function drawTl(cs){const v=$('#tl');if(!v||!cs)return;const r=R(),{T0,T1}=calc(
  geo={T0,T1,x,w,P,top,H,L};
  L.forEach((l,i)=>{const y=top+i*H,c=l.c,ro=l.role[0],col=ro==='s'?'var(--am)':ro==='x'?'var(--re)':ro==='c'?'var(--te)':'var(--mut)',bg=ro==='s'?'var(--am2)':col;
   l.y=y;const nm=c.k==='sig'?(D[c.id].s||D[c.id].n):title(c);
-  h+=(ro==='s'?`<circle cx="${P+5}" cy="${y+9}" r="5" fill="${col}"/>`:`<path d="${sqPath(14,7,3,P-1,y+5.5)}" fill="${col}"/>`);tx_+=`<text class="hl" x="${P+18}" y="${y+13.5}" font-size="13" font-weight="700">${esc(nm)}</text><text class="hl" x="${w-P}" y="${y+13.500}" font-size="12" text-anchor="end" style="fill:var(--mut)">${c.k==='range'?(ro==='x'?'빼고':'사이에'):l.role.map(z=>RN[z]).join(', ')}</text>`;
+  h+=(ro==='s'?`<circle cx="${P+5}" cy="${y+9}" r="5" fill="${col}"/>`:`<path d="${sqPath(14,7,3,P-1,y+5.5)}" fill="${col}"/>`);tx_+=`<text class="hl" x="${P+18}" y="${y+13.5}" font-size="13" font-weight="700">${esc(nm)}</text><text class="hl" x="${w-P}" y="${y+13.500}" font-size="12" text-anchor="end" style="fill:var(--mut)">${c.k==='range'?(ro==='x'?'빼고':'사이에'):l.role.map(z=>z==='c'&&c.k==='sig'&&D[c.id].m&&!c.want?'아닐 때':RN[z]).join(', ')}</text>`;
   const ty=y+19,th=20;h+=`<path d="${sqPath(w-2*P,th,8,P,ty)}" fill="var(--in)"/>`;
   let iv=[];if(c.k==='range'){let a=null;for(let t=T0;t<=T1;t++){const z=t<T1&&inR(c,t);if(z&&a==null)a=t;if(!z&&a!=null){iv.push([a,t]);a=null}}}
   else if(isSig(c)){const s=q.seg[l.k]||[];s.forEach(([t,b],j)=>{if(b===c.want)iv.push([t,s[j+1]?s[j+1][0]:T1])})}
@@ -355,10 +369,10 @@ const lead=r=>r.starts[0]?icon(r.starts[0]):'clock';
 function drawHome(){const row=(r,i,g)=>`<div class="rt sq ${g==='mine'&&!r.on?'off':''}" data-r="24"><button data-do="open" data-a="${g}:${i}"><span class="o"><span class="ii sq" data-r="14">${ic(lead(r))}</span><span><b>${esc(r.name)}</b><span>${esc(summary(r))}</span></span></span></button>${g==='mine'?`<button role="switch" aria-checked="${!!r.on}" aria-label="${esc(r.name)} 켜기" data-do="on" data-a="${i}" style="padding:10px 0"><span class="sw sq" data-r="pill"></span></button>`:`<span style="color:var(--mut)">${ic('go')}</span>`}</div>`;
  $('#hl').innerHTML=(L.mine.length?L.mine.map((r,i)=>row(r,i,'mine')).join(''):`<p class="hint" style="padding:18px 10px;font-size:16px">아직 루틴이 없어요. 오른쪽 위 더하기를 눌러 만들어 보세요.</p>`)+(L.rec.length?`<h2 class="h">이런 루틴은 어때요?</h2>`+L.rec.map((r,i)=>row(r,i,'rec')).join(''):'')+`<p class="hint">시안이라 실제 기기는 움직이지 않아요.</p>`;round()}
 /* ---------- 편집 ---------- */
-const nameOf=c=>c.k==='sig'?(c.id==='m:any'?(c.want?'누군가 집에 있음':'가족 모두 외출'):c.id==='m:me'?'내가 '+lab(c):(D[c.id].s||D[c.id].n)+' '+lab(c)):c.k==='temp'?'거실 온도 '+lab(c):title(c);
-const word=(c,g)=>c.k==='at'?'되면':c.k==='btn'?'누르면':c.k==='range'?(g==='excl'?'아닐 때':c.start?'사이에, 시작할 때도':'사이에'):g==='starts'?(c.hold?dur(c.hold)+' 이어지면':'되는 순간'):g==='excl'?'아닐 때':c.hold?dur(c.hold)+' 넘었을 때만':'상태일 때만';
+const nameOf=c=>c.k==='sig'?(c.id==='m:any'?(c.want?'누군가 집에 있음':'가족 모두 외출'):c.id==='m:me'?'내가 '+lab(c):(D[c.id].s||D[c.id].n)+' '+(multi(c)?D[c.id].l[0]:lab(c))):c.k==='temp'?nn(c)+' '+lab(c):title(c);
+const word=(c,g)=>c.k==='at'?'되면':c.k==='btn'?'누르면':c.k==='range'?(g==='excl'?'아닐 때':c.start?'사이에, 시작할 때도':'사이에'):g==='starts'?(c.hold?dur(c.hold)+' 이어지면':'되는 순간'):g==='excl'||(multi(c)&&!c.want)?'아닐 때':c.hold?dur(c.hold)+' 넘었을 때만':'상태일 때만';
 const row=(c,g,i)=>{const fx=c.k==='at'||c.k==='btn',w=word(c,g),n=nameOf(c),d=c.days&&c.days!=='매일'?c.days:'';
- return`<div class="row sq" data-r="17" data-u="${c.uid}"><button class="b" data-do="editc" data-a="${g}:${i}" aria-label="${esc(n)} 수정">${ic(icon(c))}<span><b>${esc(n)}</b>${d?`<span>${d}</span>`:''}</span></button><${fx?'span':'button'} class="k sq ${g==='starts'?'now':g==='excl'?'no':'on'} ${fx?'fx':''}" data-r="14" ${fx?'':`data-do="cyc" data-a="${g}:${i}" aria-label="${w}, 눌러서 바꾸기"`}>${w}${fx?'':ic('ud')}</${fx?'span':'button'}></div>`};
+ return`<div class="row sq" data-r="17" data-u="${c.uid}"><button class="b" data-do="editc" data-a="${g}:${i}" aria-label="${esc(n)} 수정">${ic(icon(c))}<span><b>${esc(n)}</b>${d?`<span>${d}</span>`:''}</span></button><${fx?'span':'button'} class="k sq ${g==='starts'?'now':g==='excl'||(multi(c)&&!c.want)?'no':'on'} ${fx?'fx':''}" data-r="14" ${fx?'':`data-do="cyc" data-a="${g}:${i}" aria-label="${w}, 눌러서 바꾸기"`}>${w}${fx?'':ic('ud')}</${fx?'span':'button'}></div>`};
 const jn=(t,d)=>`<div class="jn">${d?`<button data-do="${d}" aria-label="${t}, 눌러서 바꾸기">${t}${ic('ud')}</button>`:t}</div>`;
 const stepRow=(s,g,i)=>{const a=s.t==='act'?[actT(s),'']:s.t==='delay'?[dur(s.n)+' 기다리기','']:s.t==='until'?[`${parts(s.c)[0]} ${parts(s.c)[4]} 때까지 기다리기`,`최대 ${dur(s.max)}`]:s.t==='rep'?[`${dur(s.n)}마다 ${actT(s)}`,`${parts(s.c)[0]} ${parts(s.c)[4]} 때까지`]:[`${eul(an(s.a))} 원래대로 돌려놓기`,''],m=s.t==='act'?ai_(s.a):s.t==='rep'?'rep':s.t==='restore'?'undo':'wait';
  return`${i?'<div class="jn gap"></div>':''}<div class="row sq" data-r="17"><button class="b" data-do="edits" data-a="${g}:${i}">${ic(m)}<span><b>${esc(a[0])}</b>${a[1]?`<span>${esc(a[1])}</span>`:''}</span></button>${i?`<button data-do="up" data-a="${g}:${i}" aria-label="위로 옮기기" style="width:44px;height:48px;display:grid;place-items:center;color:var(--mut)">${ic('up')}</button>`:'<span></span>'}</div>`};
@@ -370,14 +384,13 @@ function conds(r){const st=[...r.checks.map((c,i)=>[c,'checks',i]),...(r.excl||[
  r.starts.forEach((c,i)=>{if(i)h.push(jn(r.sAll?'그리고':'또는','sall'));else if(st.length)h.push('<div class="jn gap"></div>');h.push(row(c,'starts',i))});
  if((st.length)&&!r.starts.length)h.push('<p class="tip">언제 시작할지 아직 없어요. 하나를 ‘되는 순간’으로 바꾸거나 새 조건을 추가해 주세요.</p>');return h.join('')}
 const modeP={single:'<path d="M4 12h56" stroke="var(--ac)" stroke-width="9"/><circle cx="34" cy="30" r="5" fill="none" stroke="var(--mut)" stroke-width="2"/>',restart:'<path d="M4 12h28" stroke="var(--ac)" stroke-width="9" opacity=".35"/><path d="M34 12h46" stroke="var(--ac)" stroke-width="9"/><circle cx="34" cy="30" r="5" fill="var(--am)"/>',queued:'<path d="M4 12h34M44 12h34" stroke="var(--ac)" stroke-width="9"/><circle cx="24" cy="30" r="5" fill="var(--am)"/>'};
-function drawEd(){const r=R(),long=r.acts.some(s=>['delay','until','rep'].includes(s.t)),pos={};document.querySelectorAll('#cb [data-u]').forEach(e=>pos[e.dataset.u]=e.getBoundingClientRect().top);
+function drawEd(){const r=R(),two=hasC(r),long=r.acts.some(s=>['delay','until','rep'].includes(s.t)),pos={};document.querySelectorAll('#cb [data-u]').forEach(e=>pos[e.dataset.u]=e.getBoundingClientRect().top);
  const y=$('#el').scrollTop;$('#tt').textContent=E.id==null&&!E.rec?'새 루틴':r.name;
  $('#el').innerHTML=`<h2 class="h">언제 실행할까요?</h2><div class="card sq" data-r="26"><div id="cb">${conds(r)}</div>${addB('조건 추가','addc','')}</div>
- <h2 class="h">무엇을 할까요?</h2><div class="card sq" data-r="26">${r.acts.map((s,i)=>stepRow(s,'acts',i)).join('')}${addB('동작 추가','adds','acts')}</div>
- ${r.adv?`<h2 class="h">그렇지 않으면<small>시작은 했는데 조건이 맞지 않을 때 대신 할 일이에요</small></h2><div class="card sq" data-r="26">${r.els.map((s,i)=>stepRow(s,'els',i)).join('')}${addB('동작 추가','adds','els')}</div>
- ${long?`<h2 class="h">실행 중에 또 시작되면</h2>${[['single','하던 것 계속하기','새로 시작된 것은 무시해요'],['restart','처음부터 다시 하기','기다리는 시간을 새로 세요'],['queued','끝나고 한 번 더 하기','차례를 기다렸다 이어서 해요']].map(([k,t,s])=>`<button class="role v sq" data-r="20" data-do="mode" data-a="${k}" aria-pressed="${r.mode===k}"><svg viewBox="0 0 84 40" fill="none">${modeP[k]}</svg><span><b>${t}</b><small>${s}</small></span></button>`).join('')}`:''}`:''}
+ <h2 class="h">무엇을 할까요?</h2><div class="card sq" data-r="26">${r.adv&&two&&r.els.length?`<p class="wh">${esc(r.starts.length===1?natS(r.starts[0]):'루틴이 시작되면')}</p><p class="br">${esc(whenT(r,true))}</p>`:''}${r.acts.map((s,i)=>stepRow(s,'acts',i)).join('')}${addB('동작 추가','adds','acts')}${r.adv&&two?(r.els.length?`<p class="br" style="margin-top:20px">${esc(whenT(r,false))}</p>${r.els.map((s,i)=>stepRow(s,'els',i)).join('')}${addB('동작 추가','adds','els')}`:`<button class="add sq g" data-r="17" data-do="adds" data-a="els">${ic('plus')}<span>${esc(whenT(r,false))} 할 일 추가</span></button>`):''}</div>
+ ${r.adv?` ${long?`<h2 class="h">실행 중에 또 시작되면</h2>${[['single','하던 것 계속하기','새로 시작된 것은 무시해요'],['restart','처음부터 다시 하기','기다리는 시간을 새로 세요'],['queued','끝나고 한 번 더 하기','차례를 기다렸다 이어서 해요']].map(([k,t,s])=>`<button class="role v sq" data-r="20" data-do="mode" data-a="${k}" aria-pressed="${r.mode===k}"><svg viewBox="0 0 84 40" fill="none">${modeP[k]}</svg><span><b>${t}</b><small>${s}</small></span></button>`).join('')}`:''}`:''}
  <div id="how"></div>
- <div class="card sq" data-r="22" style="margin-top:24px;padding:6px 10px">${tog('고급 기능','아닐 때, 그렇지 않으면, 기다리기, 반복',r.adv,'adv')}</div>
+ <div class="card sq" data-r="22" style="margin-top:24px;padding:6px 10px">${tog('고급 기능','조건이 안 맞을 때 할 일, 기다리기, 반복',r.adv,'adv')}</div>
  ${E.id!=null?`<button class="bt r sq" data-r="18" data-do="rm">루틴 삭제</button>`:''}`;$('#el').scrollTop=y;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#cb [data-u]').forEach(e=>{const p=pos[e.dataset.u],n=e.getBoundingClientRect().top;if(p!=null&&Math.abs(p-n)>2)e.animate([{transform:`translateY(${p-n}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'})});
  drawHow()}
@@ -397,16 +410,16 @@ const point=(k,c)=>{const u=c[k+'s'];return seg([['','시각'],['rise','일출']
 const DN='일월화수목금토',dayL=d=>d.length===7?'매일':d.join()==='1,2,3,4,5'?'평일':d.join()==='0,6'?'주말':[1,2,3,4,5,6,0].filter(x=>d.includes(x)).map(x=>DN[x]).join('·')+'요일';
 const daysU=c=>lb('반복할 요일')+`<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">${[1,2,3,4,5,6,0].map(x=>`<button class="sq dy" data-r="13" data-do="day" data-a="${x}" aria-label="${DN[x]}요일" aria-pressed="${(c.dd||[0,1,2,3,4,5,6]).includes(x)}">${DN[x]}</button>`).join('')}</div>`;
 function drawSh(){const s=sheet,b=$('#sh');if(!s)return;let h='';const adv=E?.r.adv;
- if(s.t==='pick'){const w=s.g==='step';h=hd(w?'무엇을 기다릴까요?':'조건 추가')+(w?'':lb('시간')+lst(pk('clock','특정 시각','오전 9:00, 일출, 일몰 30분 전','pickc','at'),pk('range','시간대','오후 10:00~오전 6:00, 낮, 밤','pickc','range')))+lb('구성원')+lst(...MEM.map(k=>pk('person',D[k].n,D[k].l.join(', '),'pickc','sig:'+k)))+lb('기기')+lst(...DEV.map(k=>pk(D[k].i,D[k].n,D[k].l.join(', '),'pickc','sig:'+k)),pk('temp','거실 온도','정한 온도 이상, 미만','pickc','temp'),w?'':pk('btn','스마트 버튼','누름','pickc','btn'))}
+ if(s.t==='pick'){const w=s.g==='step';h=hd(w?'무엇을 기다릴까요?':'조건 추가')+(w?'':lb('시간')+lst(pk('clock','특정 시각','오전 9:00, 일출, 일몰 30분 전','pickc','at'),pk('range','시간대','오후 10:00~오전 6:00, 낮, 밤','pickc','range')))+lb('구성원')+lst(...MEM.map(k=>pk('person',D[k].n,D[k].l.join(', '),'pickc','sig:'+k)))+lb('기기')+lst(...DEV.map(k=>pk(D[k].i,D[k].n,D[k].m?D[k].m.map(x=>x[1]).join(', '):D[k].l.join(', '),'pickc','sig:'+k)),pk('bulb','거실 불 밝기','정한 밝기 이상, 미만','pickc','br'),pk('temp','거실 온도','정한 온도 이상, 미만','pickc','temp'),w?'':pk('btn','스마트 버튼','누름','pickc','btn'))}
  if(s.t==='set'){const c=s.c,g=s.g;h=hd(esc(c.k==='at'?'특정 시각':c.k==='range'?'시간대':title(c)),'putc');
-  if(c.k==='temp')h+=lb('온도')+`<div class="sp sq" data-r="18"><button class="sq" data-r="13" data-do="deg" data-a="-1" aria-label="낮추기">−</button><span>${c.deg}°</span><button class="sq" data-r="13" data-do="deg" data-a="1" aria-label="높이기">+</button></div>`;
-  if(isSig(c))h+=lb('상태')+seg([[1,lab({...c,want:true})],[0,lab({...c,want:false})]],c.want?1:0,'want');
-  if(isSig(c)&&g!=='step')h+=lb('언제를 말하나요?')+[['starts','','s','되는 순간','바뀌는 그때 루틴을 시작해요'],['checks','c','c','상태일 때만','루틴이 시작될 때 이 상태인지 확인해요'],...(adv?[['excl','x','x','아닐 때','이 상태면 실행하지 않아요']]:[])].map(([k,q,p,t,x])=>`<button class="role ${q} sq" data-r="20" data-do="role" data-a="${k}" aria-pressed="${g===k}"><svg viewBox="0 0 84 40" fill="none">${pic[p]}</svg><span><b>${t}</b><small>${x}</small></span></button>`).join('')+lb('이 상태가 얼마나 이어지면?')+chips([[0,'바로'],[3,'3분'],[5,'5분'],[10,'10분'],[30,'30분'],[60,'1시간']],c.hold||0,'hold');
+  if(c.k==='temp')h+=lb(c.br?'밝기':'온도')+`<div class="sp sq" data-r="18"><button class="sq" data-r="13" data-do="deg" data-a="-1" aria-label="낮추기">−</button><span>${c.deg}${un(c)}</span><button class="sq" data-r="13" data-do="deg" data-a="1" aria-label="높이기">+</button></div>`;
+  if(isSig(c))h+=lb('상태')+(multi(c)?chips(D[c.id].m.map(x=>[x[0],x[1]]),c.id,'val'):seg([[1,lab({...c,want:true})],[0,lab({...c,want:false})]],c.want?1:0,'want'));
+  if(isSig(c)&&g!=='step')h+=lb('언제를 말하나요?')+[['starts','','s','되는 순간','바뀌는 그때 루틴을 시작해요'],['checks','c','c','상태일 때만','루틴이 시작될 때 이 상태인지 확인해요'],...(adv&&multi(c)?[['not','x','x','아닐 때','나머지 상태 중 하나인지 확인해요']]:[])].map(([k,q,p,t,x])=>`<button class="role ${q} sq" data-r="20" data-do="role" data-a="${k}" aria-pressed="${k===(multi(c)&&!c.want?'not':g)}"><svg viewBox="0 0 84 40" fill="none">${pic[p]}</svg><span><b>${t}</b><small>${x}</small></span></button>`).join('')+lb('이 상태가 얼마나 이어지면?')+chips([[0,'바로'],[3,'3분'],[5,'5분'],[10,'10분'],[30,'30분'],[60,'1시간']],c.hold||0,'hold');
   if(c.k==='at')h+='<div style="height:6px"></div>'+point('at',c)+daysU(c);
   if(c.k==='range'){const m=c.as?.k==='rise'&&c.bs?.k==='set'&&!c.as.o&&!c.bs.o?'day':c.as?.k==='set'&&c.bs?.k==='rise'&&!c.as.o&&!c.bs.o?'night':'me',v=s.me?'me':m;h+='<div style="height:6px"></div>'+seg([['me','직접'],['day','낮'],['night','밤']],v,'dn')+(v==='me'?lb('시작')+point('a',c)+lb('끝')+point('b',c):`<div class="nt">${rng(c)} (예: ${fmt(c.a)}~${fmt(c.b)})</div>`)+daysU(c);
    if(g!=='excl')h+=`<div class="card sq" data-r="22" style="margin-top:16px;padding:6px 10px">${tog('시작할 때도 확인',`${ptL(c.a,c.as)}에 이미 조건이 맞으면 바로 실행해요`,c.start,'rst')}${tog('하루에 한 번만','',s.once,'once')}</div>`}
   if(s.i!=null&&g!=='step')h+=`<button class="bt r sq" data-r="16" data-do="delc" style="margin-top:20px">조건 삭제</button>`}
- if(s.t==='step'){const v=adv&&s.g==='acts';h=hd('동작 추가')+lb('기기와 알림')+lst(...['light','hall','ac','tv'].map(k=>pk(D[k].i,D[k].n,'켜기, 끄기','picks','act:'+k)),...Object.keys(AN).map(k=>pk(AN[k][1],AN[k][0],'','picks','act:'+k)))+(v?lb('기다리기와 반복')+lst(pk('wait','시간만큼 기다리기','10분 뒤에 이어서','picks','delay'),pk('wait','일이 생길 때까지 기다리기','창문이 닫히면 이어서','picks','until'),pk('rep','될 때까지 반복하기','닫을 때까지 10분마다 알림','picks','rep'),pk('undo','원래대로 돌려놓기','실행하기 전 상태로','picks','restore')):'')}
+ if(s.t==='step'){const v=adv&&s.g==='acts';h=hd(s.g==='els'?esc(whenT(R(),false)):'동작 추가')+lb('기기와 알림')+lst(...['light','hall','ac','tv'].map(k=>pk(D[k].i,D[k].n,'켜기, 끄기','picks','act:'+k)),...Object.keys(AN).map(k=>pk(AN[k][1],AN[k][0],'','picks','act:'+k)))+(v?lb('기다리기와 반복')+lst(pk('wait','시간만큼 기다리기','10분 뒤에 이어서','picks','delay'),pk('wait','일이 생길 때까지 기다리기','창문이 닫히면 이어서','picks','until'),pk('rep','될 때까지 반복하기','닫을 때까지 10분마다 알림','picks','rep'),pk('undo','원래대로 돌려놓기','실행하기 전 상태로','picks','restore')):'')}
  if(s.t==='sets'){const x=s.s;h=hd(x.t==='act'?an(x.a):x.t==='delay'?'시간만큼 기다리기':x.t==='until'?'일이 생길 때까지 기다리기':x.t==='rep'?'될 때까지 반복하기':'원래대로 돌려놓기','puts');
   if(x.t==='act')h+=AN[x.a]?`<div class="nt" style="padding-bottom:8px">${esc(actT(x))}</div>`:lb('동작')+seg([[1,'켜기'],[0,'끄기']],x.v?1:0,'sv');
   if(x.t==='delay'||x.t==='rep')h+=lb(x.t==='rep'?'몇 분마다':'기다릴 시간')+chips([1,3,5,10,30,60].map(n=>[n,dur(n)]),x.n,'sn');
@@ -419,7 +432,7 @@ function drawSh(){const s=sheet,b=$('#sh');if(!s)return;let h='';const adv=E?.r.
  if(s.t==='quit')h=hd('저장하지 않고 나갈까요?')+`<button class="bt sq" data-r="17" data-do="keep">계속 수정하기</button><button class="bt r sq" data-r="17" data-do="quit">저장하지 않고 나가기</button>`;
  h+='</div>';const o=$('.scr'),y=o?o.scrollTop:0;b.innerHTML=h;$('.scr').scrollTop=s.keep?y:0;s.keep=true;round();const d=$('#dlg');if(!d.open){d.showModal();document.activeElement?.blur?.();d.style.setProperty('--cap',`path("${sqPath(d.offsetWidth,120,17)}")`)}}
 const shut=()=>{sheet=null;const d=$('#dlg');if(d.open)d.close()},nw=(t,x)=>{sheet={t,...x};drawSh()};
-const newC=a=>{const[k,...r]=a.split(':'),i=r.join(':');return k==='sig'?sg(i):k==='temp'?id({k:'temp',deg:28,want:true,hold:0}):k==='btn'?id({k:'btn'}):k==='at'?at(9):rg(22,6)};
+const newC=a=>{if(a==='br')return id({k:'temp',br:1,deg:50,want:true,hold:0});const[k,...r]=a.split(':'),i=r.join(':');return k==='sig'?sg(i):k==='temp'?id({k:'temp',deg:28,want:true,hold:0}):k==='btn'?id({k:'btn'}):k==='at'?at(9):rg(22,6)};
 const readT=()=>{const c=sheet?.c;if(c)for(const k of['at','a','b']){const v=$('#t_'+k)?.value;if(v){const[h,m]=v.split(':');c[k]=+h*60+ +m}}};
 const toast=(t,u)=>{const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-do="undo">되돌리기</button>':''}`;round();e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),u?4500:2200)};
 const gi=a=>{const[g,i]=a.split(':');return[g,+i]};
@@ -438,13 +451,13 @@ const DO={
  adv:()=>{const r=R(),used=r.excl.length||r.els.length||r.any||r.acts.some(s=>s.t!=='act');edit(r=>{r.adv=!r.adv;if(!r.adv){r.excl=[];r.els=[];r.any=false;r.mode='single';r.acts=r.acts.filter(s=>s.t==='act')}},r.adv&&used?'고급 기능을 뺐어요':null)},
  any:()=>edit(r=>r.any=!r.any),sall:()=>edit(r=>r.sAll=!r.sAll),mode:a=>edit(r=>r.mode=a),
  cyc:a=>{const[g,i]=gi(a);edit(r=>{const c=r[g][i];if(c.k==='range'){if(g==='excl'){r.excl.splice(i,1);c.start=false;r.checks.unshift(c)}else if(!c.start)c.start=true;else if(r.adv){r.checks.splice(i,1);c.start=false;r.excl.push(c)}else c.start=false;return}
-  const o=r.adv?['starts','checks','excl']:['starts','checks'],to=o[(o.indexOf(g)+1)%o.length];r[g].splice(i,1);r[to].push(c)})},
+  if(multi(c)&&g==='checks'&&r.adv&&c.want){c.want=false;return}if(multi(c))c.want=true;const o=['starts','checks'],to=o[(o.indexOf(g)+1)%o.length];r[g].splice(i,1);r[to].push(c)})},
  up:a=>{const[g,i]=gi(a);edit(r=>{[r[g][i-1],r[g][i]]=[r[g][i],r[g][i-1]]})},
  fix:a=>edit(r=>r.checks.forEach(c=>{if(c.uid===a)c.start=true}),'시작할 때도 확인하게 바꿨어요'),
  sel:a=>{S.sel=+a;S.custom=null;play=true;drawHow();const t=$('#tl').getBoundingClientRect();if(t.top<70)$('#el').scrollBy({top:t.top-90,behavior:'smooth'})},
  addc:()=>nw('pick',{}),editc:a=>{const[g,i]=gi(a);nw('set',{g,i,o:g,c:clone(R()[g][i]),once:R().once})},
  pickc:a=>{const c=newC(a);if(sheet.g==='step'){if(c.id==='win'||c.id==='door')c.want=false;nw('set',{g:'step',c,back:sheet.back});return}const g=c.k==='range'?'checks':c.k==='at'||c.k==='btn'||!R().starts.length?'starts':'checks';nw('set',{g,i:null,c,once:R().once})},
- role:a=>{sheet.g=a;drawSh()},want:a=>{sheet.c.want=a==='1';drawSh()},hold:a=>{sheet.c.hold=+a;drawSh()},deg:a=>{sheet.c.deg=Math.max(5,Math.min(40,sheet.c.deg+ +a));drawSh()},
+ val:a=>{sheet.c.id=a;drawSh()},role:a=>{const c=sheet.c;if(multi(c))c.want=a!=='not';sheet.g=a==='not'?'checks':a;drawSh()},want:a=>{sheet.c.want=a==='1';drawSh()},hold:a=>{sheet.c.hold=+a;drawSh()},deg:a=>{sheet.c.deg=sheet.c.br?Math.max(10,Math.min(100,sheet.c.deg+ +a*10)):Math.max(5,Math.min(40,sheet.c.deg+ +a));drawSh()},
  pt:(a,k)=>{readT();const c=sheet.c;c[k+'s']=a?{k:a,o:0}:undefined;c[k]=ptT(c[k],c[k+'s']);sheet.me=true;drawSh()},off:(a,k)=>{const c=sheet.c,u=c[k+'s'];u.o=Math.max(-180,Math.min(180,u.o+ +a));c[k]=ptT(0,u);sheet.me=true;drawSh()},
  dn:a=>{readT();const c=sheet.c;sheet.me=a==='me';if(a!=='me'){c.as={k:a==='day'?'rise':'set',o:0};c.bs={k:a==='day'?'set':'rise',o:0};c.a=ptT(0,c.as);c.b=ptT(0,c.bs)}drawSh()},
  day:a=>{readT();const c=sheet.c,d=new Set(c.dd||[0,1,2,3,4,5,6]);d.has(+a)?d.size>1&&d.delete(+a):d.add(+a);c.dd=[...d].sort();c.days=dayL(c.dd);drawSh()},
