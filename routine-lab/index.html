@@ -60,7 +60,22 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .k{min-height:46px;padding:0 13px;font-weight:750;font-size:15px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px;max-width:154px;line-height:1.25}.k svg{width:14px;height:14px;opacity:.6}
 .k.now{background:var(--am2);color:var(--amt)}.k.on{background:var(--te2);color:var(--tet)}.k.no{background:var(--re2);color:var(--ret)}.k.fx{cursor:default}
 .jn{display:flex;justify-content:center;align-items:center;min-height:30px;font-size:14.5px;font-weight:700;color:var(--mut)}.jn button{min-height:44px;margin:-4px 0;padding:0 16px;display:flex;align-items:center;gap:5px;color:var(--ac);font-weight:750}.jn svg{width:15px;height:15px}.jn.gap{min-height:10px}
-.add{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 14px;margin-top:8px;color:var(--ac);font-weight:700;background:var(--ac2)}.add svg{width:20px;height:20px}
+.add{display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;width:100%;min-height:52px;padding:0 14px;margin-top:8px;color:light-dark(#4b4f60,#c6cad8);font-weight:700;background:light-dark(#e5e7ee,#31343f)}.add svg{width:18px;height:18px;opacity:.75}
+/* 떠 있는 패널 */
+.pf{position:absolute;left:10px;right:10px;bottom:calc(10px + var(--sab));z-index:3;filter:drop-shadow(0 8px 22px var(--sh));pointer-events:none}
+#pn{--card:light-dark(#fff,#24262f);--in:light-dark(#f3f4f8,#343743);background:var(--card);pointer-events:auto}
+#edit .sc{padding-bottom:calc(var(--pn,90px) + 34px + var(--sab))}
+.ph{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:13px 14px 14px 18px}.ph small,#pv small{display:block;font-size:13.5px;font-weight:650;margin-bottom:2px}
+.ps{display:block;font-size:16.5px;font-weight:750;line-height:1.42;letter-spacing:-.3px}.ps.e{color:var(--mut);font-weight:600}
+.cv{width:32px;height:32px;display:grid;place-items:center;color:var(--mut)}.cv svg{transition:transform .4s var(--e)}.open .cv svg{transform:rotate(180deg)}
+.pw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--e)}.open .pw{grid-template-rows:1fr}
+.pb{min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 12px;max-height:44dvh}.pb::-webkit-scrollbar{display:none}
+.pt{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--mut);padding:0 6px 8px}
+.pc{display:flex;gap:6px;padding:0 2px}.pc button{flex:1;height:48px;display:grid;place-items:center;background:light-dark(#f3f4f8,#30333e)}.pc [aria-pressed=true]{background:var(--ac2)}
+.pb .rs{padding:2px 6px 10px}.pb .rs b{display:inline;font-size:15.5px;margin-right:6px}
+.pb .hint{padding:8px 6px 16px}
+#pv{position:absolute;left:10px;right:10px;bottom:calc(100% + 32px);background:var(--card);padding:12px 18px 14px}
+.pvd .scr{max-height:calc(100dvh - var(--sat) - 214px)}
 .tip{padding:12px 8px 4px;font-size:15px;font-weight:600;line-height:1.45;color:var(--ret)}
 .tg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;padding:8px 6px;min-height:52px;font-weight:700;line-height:1.35}.tg small{display:block;margin-top:1px;line-height:1.4}
 .sw{width:51px;height:31px;background:color-mix(in srgb,var(--mut) 38%,transparent);position:relative;transition:background-color .25s;display:block}.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .3s var(--e)}
@@ -94,15 +109,16 @@ dialog::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22
 .tm{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.tm input,.one{width:100%;height:52px;background:var(--card);padding:0 14px;font-size:18px;font-weight:700;appearance:none;-webkit-appearance:none;outline:0;display:block}
 .sp{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;background:var(--card);padding:6px;text-align:center;font-size:22px;font-weight:800}.sp button{height:46px;background:var(--in);color:var(--ac);text-align:center;font-size:24px;font-weight:600}
 .nt{padding:10px 8px 0;font-size:14.5px;color:var(--mut);font-weight:500}
+[data-v=edit] #toast{bottom:calc(var(--pn,0px) + 22px + var(--sab))}
 #toast{position:fixed;left:50%;bottom:calc(28px + var(--sab));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:0 18px;min-height:50px;display:flex;align-items:center;gap:14px;z-index:20;font-size:15px;font-weight:700;width:max-content;max-width:calc(100% - 32px);transition:opacity .25s,transform .35s var(--e);opacity:0;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{min-height:44px;color:light-dark(#b9b0ff,#5546e0);font-weight:800;white-space:nowrap}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--rail);padding:3px}.seg button{min-height:46px;text-align:center;font-weight:700;color:var(--mut);padding:2px 6px}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink)}
 .wh{padding:6px 8px 0;font-size:14.5px;font-weight:600;color:var(--mut)}.br{padding:6px 8px 10px;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.4}.add.g{background:none;text-wrap:balance;color:var(--mut)}.dy{height:46px;background:var(--card);text-align:center;font-weight:700;font-size:15px;color:var(--mut)}.dy[aria-pressed=true]{background:var(--ac);color:var(--on)}
 </style>
 <div id="app" data-v="home">
 <div class="pg" id="home"><div class="ht"><h1>루틴</h1><button class="sb sq" data-r="15" data-do="new" aria-label="루틴 만들기"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><main class="sc" id="hl"></main></div>
-<div class="pg" id="edit" inert><div class="et"><button class="sb l sq" data-r="15" data-do="x" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button data-do="rename" id="tt"></button><button class="sb sq" data-r="15" data-do="save" aria-label="저장"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></svg></button></div><main class="sc" id="el"></main></div>
+<div class="pg" id="edit" inert><div class="et"><button class="sb l sq" data-r="15" data-do="x" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button data-do="rename" id="tt"></button><button class="sb sq" data-r="15" data-do="save" aria-label="저장"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></svg></button></div><main class="sc" id="el"></main><div class="pf"><div id="pn" class="sq" data-r="26" role="region" aria-label="이렇게 작동해요"></div></div></div>
 </div>
-<dialog id="dlg"><div id="sh"></div></dialog>
+<dialog id="dlg"><div id="pv" class="sq" data-r="22" aria-live="polite" hidden></div><div id="sh"></div></dialog>
 <div id="toast" class="sq" data-r="16" role="status"></div>
 
 <script>
@@ -315,7 +331,7 @@ const lanes=r=>{const m=new Map(),put=(k,o)=>{const x=m.get(k);if(x)x.role.inclu
  for(const s of steps_(r))if(s.a&&!AN[s.a])put(s.a,{c:{k:'sig',id:s.a,want:true},role:['o'],k:s.a});return[...m.values()]};
 const RN={s:'되는 순간',c:'상태일 때만',x:'아닐 때',w:'기다림',o:'결과'};
 let geo=null;
-function drawTl(cs){const v=$('#tl');if(!v||!cs)return;const r=R(),{T0,T1}=calc(),W=T1-T0,w=v.clientWidth||320,P=6,x=t=>P+(Math.max(T0,Math.min(T1,t))-T0)/W*(w-2*P),L=lanes(r),q=cs.res,H=46,top=24;
+function drawTl(cs){const v=$('#tl');if(!v||!cs)return;const r=R(),{T0,T1}=calc(),W=T1-T0,w=v.clientWidth||320,P=6,x=t=>P+(Math.max(T0,Math.min(T1,t))-T0)/W*(w-2*P),L=lanes(r),q=cs.res,H=43,top=24;
  let h='',tx_='';const dly=t=>`style="animation-delay:${(((t-T0)/W)*1.1).toFixed(2)}s"`;
  const stp=[5,10,15,20,30,60,120,180,240,360].find(s=>W/s<=6)||480;let pm='';
  for(let t=Math.ceil(T0/stp)*stp;t<=T1;t+=stp){const m=mod(t),ap=m<720?'오전':'오후',tx=(ap!==pm?ap+' ':'')+(stp>=60?(Math.floor(m/60)%12||12)+'시':fmt(t).slice(3)),X=x(t);if(X>w-24||X<18)continue;pm=ap;h+=`<line x1="${X}" x2="${X}" y1="18" y2="${top+L.length*H+30}" stroke="var(--line)"/><text x="${X}" y="12" text-anchor="middle" font-size="12" style="fill:var(--mut)">${tx}</text>`}
@@ -338,7 +354,7 @@ function drawTl(cs){const v=$('#tl');if(!v||!cs)return;const r=R(),{T0,T1}=calc(
   const S5=Array.from({length:10},(_,i)=>{const r=i%2?6:13,a=-Math.PI/2+i*Math.PI/5;return(X+r*Math.cos(a)).toFixed(1)+','+(rc+r*Math.sin(a)).toFixed(1)}).join(' ');h+=ok?`<polygon class="p" ${dly(e.t)} points="${S5}" fill="${e.r==='run'?'var(--ac)':'var(--am)'}" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"/>`:`<g class="p" ${dly(e.t)}><circle cx="${X}" cy="${rc}" r="9.500" fill="var(--card)" stroke="var(--mut)" stroke-width="2"/><path d="M${X-3.200} ${rc-3.200}l6.400 6.400m0-6.400l-6.400 6.400" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/></g>`;
   const cx=Math.max(34,Math.min(w-34,X));if(cx-lx>74){lx=cx;h+=`<text class="f" ${dly(e.t)} x="${cx}" y="${rc+27}" text-anchor="middle" font-size="12" font-weight="600">${fmt(e.t)}</text>`}}
  if(!q.log.length)h+=`<text x="${w/2}" y="${rc+24}" text-anchor="middle" font-size="13" style="fill:var(--mut)">시작하는 순간이 없어요</text>`;
- const HH=rc+34;v.setAttribute('viewBox',`0 0 ${w} ${HH}`);v.style.height=HH+'px';v.setAttribute('aria-label',`${cs.title}. ${cs.why}`);v.classList.remove('play');v.innerHTML=h;if(play){v.getBoundingClientRect();v.classList.add('play');play=false}
+ const HH=rc+32;v.setAttribute('viewBox',`0 0 ${w} ${HH}`);v.style.height=HH+'px';v.setAttribute('aria-label',`${cs.title}. ${cs.why}`);v.classList.remove('play');v.innerHTML=h;if(play){v.getBoundingClientRect();v.classList.add('play');play=false}
  $('#rs').innerHTML=`<b class="${cs.ok==='n'?'':'y'}">${cs.ok==='y'?'실행해요':cs.ok==='e'?'대신 실행해요':'실행하지 않아요'}</b>${esc(cs.why.replace(/^(대신 )?실행해요\. /,'').replace(/ ?실행하지 않아요\.$/,'').replace(/(어서|라서)$/,'$1요.'))}`}
 /* 막대 직접 그리기 */
 let pen=null;
@@ -389,16 +405,28 @@ function drawEd(){const r=R(),two=hasC(r),long=r.acts.some(s=>['delay','until','
  $('#el').innerHTML=`<h2 class="h">언제 실행할까요?</h2><div class="card sq" data-r="26"><div id="cb">${conds(r)}</div>${addB('조건 추가','addc','')}</div>
  <h2 class="h">무엇을 할까요?</h2><div class="card sq" data-r="26">${r.adv&&two&&r.els.length?`<p class="wh">${esc(r.starts.length===1?natS(r.starts[0]):'루틴이 시작되면')}</p><p class="br">${esc(whenT(r,true))}</p>`:''}${r.acts.map((s,i)=>stepRow(s,'acts',i)).join('')}${addB('동작 추가','adds','acts')}${r.adv&&two?(r.els.length?`<p class="br" style="margin-top:20px">${esc(whenT(r,false))}</p>${r.els.map((s,i)=>stepRow(s,'els',i)).join('')}${addB('동작 추가','adds','els')}`:`<button class="add sq g" data-r="17" data-do="adds" data-a="els">${ic('plus')}<span>${esc(whenT(r,false))} 할 일 추가</span></button>`):''}</div>
  ${r.adv?` ${long?`<h2 class="h">실행 중에 또 시작되면</h2>${[['single','하던 것 계속하기','새로 시작된 것은 무시해요'],['restart','처음부터 다시 하기','기다리는 시간을 새로 세요'],['queued','끝나고 한 번 더 하기','차례를 기다렸다 이어서 해요']].map(([k,t,s])=>`<button class="role v sq" data-r="20" data-do="mode" data-a="${k}" aria-pressed="${r.mode===k}"><svg viewBox="0 0 84 40" fill="none">${modeP[k]}</svg><span><b>${t}</b><small>${s}</small></span></button>`).join('')}`:''}`:''}
- <div id="how"></div>
+ <div id="ai"></div>
  <div class="card sq" data-r="22" style="margin-top:24px;padding:6px 10px">${tog('고급 기능','조건이 안 맞을 때 할 일, 기다리기, 반복',r.adv,'adv')}</div>
  ${E.id!=null?`<button class="bt r sq" data-r="18" data-do="rm">루틴 삭제</button>`:''}`;$('#el').scrollTop=y;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#cb [data-u]').forEach(e=>{const p=pos[e.dataset.u],n=e.getBoundingClientRect().top;if(p!=null&&Math.abs(p-n)>2)e.animate([{transform:`translateY(${p-n}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'})});
  drawHow()}
 const mark={y:['','ok'],n:['n','x'],e:['e','ok']};
-function drawHow(){const r=R(),b=$('#how');if(!ready(r)){b.innerHTML='';round();return}const k=calc();if(!k.list.length){b.innerHTML='';return}const cu=curCase();
- b.innerHTML=`<h2 class="h">이렇게 작동해요</h2><div class="card sq" data-r="26"><p class="sum">${esc(summary(r))}</p><svg id="tl" role="img"></svg><p class="rs" id="rs" aria-live="polite"></p>${cu.fix&&cu.ok==='n'?`<button class="bt l sq" data-r="15" data-do="fix" data-a="${cu.fix}" style="margin:2px 0 4px">이때도 실행되게 하기</button>`:''}</div>
- ${S.custom?`<p class="hint">직접 바꾼 상황이에요. <button data-do="sel" data-a="0">처음으로</button></p>`:'<p class="hint">막대를 옆으로 문지르면 다른 상황을 볼 수 있어요.</p>'}
- <div class="lst sq" data-r="22" style="margin-top:10px">${k.list.map((c,i)=>`<button class="cs" data-do="sel" data-a="${i}" aria-pressed="${!S.custom&&i===S.sel}"><span class="st ${mark[c.ok][0]}">${ic(mark[c.ok][1])}</span><b>${esc(c.title)}</b></button>`).join('')}</div><div id="ai"></div>`;drawTl(cu);drawAi();round()}
+/* 떠 있는 패널: 문장은 늘 보이고 그래프는 접었다 펼침 */
+let pnOpen=innerHeight>=700,lastS='';try{const v=localStorage.getItem('rl2pn');if(v)pnOpen=v==='1'}catch{}
+const calm_=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flash=e=>{if(e&&!calm_())e.animate([{color:'var(--ac)'},{color:'var(--ac)',offset:.35},{}],{duration:1300})};
+function drawHow(){const r=R(),b=$('#pn'),sc=$('#pn .pb')?.scrollTop||0;b.classList.toggle('open',pnOpen&&!!ready(r));$('#ai').innerHTML='';
+ if(!ready(r)||!calc().list.length){lastS='';b.innerHTML=`<div class="ph"><span><small>이렇게 작동해요</small><span class="ps e">${r.starts.length?'무엇을 할지':'언제 실행할지'} 정하면 여기에 바로 보여드려요.</span></span></div>`;b.classList.remove('open');round();return}
+ const k=calc(),cu=curCase(),s=summary(r);
+ b.innerHTML=`<button class="ph" data-do="pn" aria-expanded="${pnOpen}" aria-controls="pb"><span><small>이렇게 작동해요</small><span class="ps">${esc(s)}</span></span><span class="cv">${ic('up')}</span></button>
+ <div class="pw" ${pnOpen?'':'inert'}><div class="pb" id="pb"><p class="pt">${esc(S.custom?'직접 바꾼 상황이에요.':cu.title+'.')}</p><svg id="tl" role="img"></svg><p class="rs" id="rs" aria-live="polite"></p>${cu.fix&&cu.ok==='n'?`<button class="bt l sq" data-r="15" data-do="fix" data-a="${cu.fix}" style="margin:0 0 10px">이때도 실행되게 하기</button>`:''}
+ <div class="pc" role="group" aria-label="다른 상황 보기">${k.list.map((c,i)=>`<button class="sq" data-r="14" data-do="sel" data-a="${i}" aria-label="${esc(c.title)}" aria-pressed="${!S.custom&&i===S.sel}"><span class="st ${mark[c.ok][0]}">${ic(mark[c.ok][1])}</span></button>`).join('')}</div><p class="hint">막대를 문질러 상황을 직접 바꿔 볼 수도 있어요.</p></div></div>`;
+ $('#pn .pb').scrollTop=sc;drawTl(cu);drawAi();round();if(lastS&&lastS!==s)flash($('#pn .ps'));lastS=s}
+/* 시트에서 고치는 중인 내용을 문장으로 미리 보여주기 */
+const applyC=(r,{g,i,o,c,once})=>{if(c.k==='range')r.once=once;if(i!=null&&o===g)r[g][i]=c;else{if(i!=null)r[o].splice(i,1);c.k==='range'&&g==='checks'?r[g].unshift(c):r[g].push(c)}},applyS=(r,{g,i,s})=>{i!=null?r[g][i]=s:r[g].push(s)};
+let lastP='';
+function drawPv(){const p=$('#pv'),s=sheet;let t='';if(E&&s&&((s.t==='set'&&s.g!=='step')||s.t==='sets')){const r=clone(E.r);(s.t==='set'?applyC:applyS)(r,clone(s));if(ready(r))t=summary(r)}
+ $('#dlg').classList.toggle('pvd',!!t);p.hidden=!t;if(t){p.innerHTML=`<small>이렇게 작동해요</small><span class="ps">${esc(t)}</span>`;if(lastP&&lastP!==t)flash($('#pv .ps'))}lastP=t}
 /* ---------- 시트 ---------- */
 const pk=(i,t,s,d,a)=>`<button class="pk" data-do="${d}" data-a="${a}">${ic(i)}<span><b>${esc(t)}</b>${s?`<span>${esc(s)}</span>`:''}</span>${ic('go')}</button>`,lst=(...x)=>`<div class="lst sq" data-r="22">${x.join('')}</div>`;
 const hd=(t,ok)=>`<div class="nav"><button data-do="close">${ok?'취소':'닫기'}</button><b>${t}</b>${ok?`<button data-do="${ok}">완료</button>`:'<span></span>'}</div><div class="scr">`;
@@ -430,14 +458,14 @@ function drawSh(){const s=sheet,b=$('#sh');if(!s)return;let h='';const adv=E?.r.
   if(s.i!=null)h+=`<button class="bt r sq" data-r="16" data-do="dels" style="margin-top:20px">동작 삭제</button>`}
  if(s.t==='name')h=hd(s.save?'루틴 저장':'이름 바꾸기','putn')+lb('<label for="nm">이름</label>')+`<input class="nm sq" data-r="18" style="margin-top:0" id="nm" maxlength="30" value="${esc(s.v)}">`;
  if(s.t==='quit')h=hd('저장하지 않고 나갈까요?')+`<button class="bt sq" data-r="17" data-do="keep">계속 수정하기</button><button class="bt r sq" data-r="17" data-do="quit">저장하지 않고 나가기</button>`;
- h+='</div>';const o=$('.scr'),y=o?o.scrollTop:0;b.innerHTML=h;$('.scr').scrollTop=s.keep?y:0;s.keep=true;round();const d=$('#dlg');if(!d.open){d.showModal();document.activeElement?.blur?.();d.style.setProperty('--cap',`path("${sqPath(d.offsetWidth,120,17)}")`)}}
-const shut=()=>{sheet=null;const d=$('#dlg');if(d.open)d.close()},nw=(t,x)=>{sheet={t,...x};drawSh()};
+ h+='</div>';const o=$('.scr'),y=o?o.scrollTop:0;b.innerHTML=h;$('.scr').scrollTop=s.keep?y:0;s.keep=true;drawPv();round();const d=$('#dlg');if(!d.open){d.showModal();document.activeElement?.blur?.();d.style.setProperty('--cap',`path("${sqPath(d.offsetWidth,120,17)}")`)}}
+const shut=()=>{sheet=null;lastP='';const d=$('#dlg');if(d.open)d.close()},nw=(t,x)=>{sheet={t,...x};drawSh()};
 const newC=a=>{if(a==='br')return id({k:'temp',br:1,deg:50,want:true,hold:0});const[k,...r]=a.split(':'),i=r.join(':');return k==='sig'?sg(i):k==='temp'?id({k:'temp',deg:28,want:true,hold:0}):k==='btn'?id({k:'btn'}):k==='at'?at(9):rg(22,6)};
 const readT=()=>{const c=sheet?.c;if(c)for(const k of['at','a','b']){const v=$('#t_'+k)?.value;if(v){const[h,m]=v.split(':');c[k]=+h*60+ +m}}};
 const toast=(t,u)=>{const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-do="undo">되돌리기</button>':''}`;round();e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),u?4500:2200)};
 const gi=a=>{const[g,i]=a.split(':');return[g,+i]};
-const go=v=>{$('#app').dataset.v=v;$('#edit').inert=v!=='edit';$('#home').inert=v==='edit'};
-const start=(r,x)=>{E={r:clone({...mk('',{}),...r}),id:null,rec:null,...x};E.was=JSON.stringify(E.r);S={sel:0,custom:null};play=true;aiText='';$('#el').scrollTop=0;go('edit');drawEd()};
+const go=v=>{document.documentElement.dataset.v=v;$('#app').dataset.v=v;$('#edit').inert=v!=='edit';$('#home').inert=v==='edit'};
+const start=(r,x)=>{E={r:clone({...mk('',{}),...r}),id:null,rec:null,...x};E.was=JSON.stringify(E.r);S={sel:0,custom:null};play=true;aiText='';lastS='';$('#el').scrollTop=0;go('edit');drawEd()};
 const autoName=r=>{const a=r.acts[0],c=r.starts[0];return`${c?natS(c):'루틴'} ${a?.a?(AN[a.a]?AN[a.a][0]:an(a.a)+(a.t==='act'?(a.v?' 켜기':' 끄기'):'')):''}`.trim().slice(0,30)};
 const put=n=>{const r=E.r;r.name=n;if(E.id!=null)L.mine[E.id]={...r,on:r.on!==false};else{L.mine.unshift({...r,on:true});if(E.rec!=null)L.rec.splice(E.rec,1)}store();shut();go('home');drawHome();$('#hl').scrollTop=0;toast('저장했어요')};
 /* ---------- 누르기 ---------- */
@@ -454,7 +482,7 @@ const DO={
   if(multi(c)&&g==='checks'&&r.adv&&c.want){c.want=false;return}if(multi(c))c.want=true;const o=['starts','checks'],to=o[(o.indexOf(g)+1)%o.length];r[g].splice(i,1);r[to].push(c)})},
  up:a=>{const[g,i]=gi(a);edit(r=>{[r[g][i-1],r[g][i]]=[r[g][i],r[g][i-1]]})},
  fix:a=>edit(r=>r.checks.forEach(c=>{if(c.uid===a)c.start=true}),'시작할 때도 확인하게 바꿨어요'),
- sel:a=>{S.sel=+a;S.custom=null;play=true;drawHow();const t=$('#tl').getBoundingClientRect();if(t.top<70)$('#el').scrollBy({top:t.top-90,behavior:'smooth'})},
+ sel:a=>{S.sel=+a;S.custom=null;play=true;drawHow()},pn:()=>{pnOpen=!pnOpen;try{localStorage.setItem('rl2pn',pnOpen?'1':'0')}catch{}const b=$('#pn');b.classList.toggle('open',pnOpen);b.querySelector('.ph').setAttribute('aria-expanded',pnOpen);b.querySelector('.pw').inert=!pnOpen;if(pnOpen){play=true;drawTl(curCase())}},
  addc:()=>nw('pick',{}),editc:a=>{const[g,i]=gi(a);nw('set',{g,i,o:g,c:clone(R()[g][i]),once:R().once})},
  pickc:a=>{const c=newC(a);if(sheet.g==='step'){if(c.id==='win'||c.id==='door')c.want=false;nw('set',{g:'step',c,back:sheet.back});return}const g=c.k==='range'?'checks':c.k==='at'||c.k==='btn'||!R().starts.length?'starts':'checks';nw('set',{g,i:null,c,once:R().once})},
  val:a=>{sheet.c.id=a;drawSh()},role:a=>{const c=sheet.c;if(multi(c))c.want=a!=='not';sheet.g=a==='not'?'checks':a;drawSh()},want:a=>{sheet.c.want=a==='1';drawSh()},hold:a=>{sheet.c.hold=+a;drawSh()},deg:a=>{sheet.c.deg=sheet.c.br?Math.max(10,Math.min(100,sheet.c.deg+ +a*10)):Math.max(5,Math.min(40,sheet.c.deg+ +a));drawSh()},
@@ -462,15 +490,16 @@ const DO={
  dn:a=>{readT();const c=sheet.c;sheet.me=a==='me';if(a!=='me'){c.as={k:a==='day'?'rise':'set',o:0};c.bs={k:a==='day'?'set':'rise',o:0};c.a=ptT(0,c.as);c.b=ptT(0,c.bs)}drawSh()},
  day:a=>{readT();const c=sheet.c,d=new Set(c.dd||[0,1,2,3,4,5,6]);d.has(+a)?d.size>1&&d.delete(+a):d.add(+a);c.dd=[...d].sort();c.days=dayL(c.dd);drawSh()},
  rst:()=>{readT();sheet.c.start=!sheet.c.start;drawSh()},once:()=>{readT();sheet.once=!sheet.once;drawSh()},
- putc:()=>{readT();const{g,i,o,c,back,once}=sheet;if(g==='step'){back.s.c=c;sheet=back;drawSh();return}shut();edit(r=>{if(c.k==='range')r.once=once;if(i!=null&&o===g)r[g][i]=c;else{if(i!=null)r[o].splice(i,1);c.k==='range'&&g==='checks'?r[g].unshift(c):r[g].push(c)}})},
+ putc:()=>{readT();const{g,i,o,c,back,once}=sheet;if(g==='step'){back.s.c=c;sheet=back;drawSh();return}shut();edit(r=>applyC(r,{g,i,o,c,once}))},
  delc:()=>{const{o,i}=sheet;shut();edit(r=>{const[c]=r[o].splice(i,1);if(c.k==='range')r.once=false},'조건을 삭제했어요')},dels:()=>{const{g,i}=sheet;shut();edit(r=>r[g].splice(i,1),'동작을 삭제했어요')},
  adds:a=>nw('step',{g:a}),edits:a=>{const[g,i]=gi(a);nw('sets',{g,i,s:clone(R()[g][i])})},
  picks:a=>{const[t,d]=a.split(':'),g=sheet.g;nw('sets',{g,i:null,s:t==='act'?{t,a:d,...(AN[d]?{}:{v:true})}:t==='delay'?{t,n:10}:t==='until'?{t,c:sg('win',false),max:30}:t==='rep'?{t,n:10,c:sg('win',false),a:'noti'}:{t:'restore',a:'ac'}})},
  sv:a=>{sheet.s.v=a==='1';drawSh()},sn:a=>{sheet.s.n=+a;drawSh()},sm:a=>{sheet.s.max=+a;drawSh()},sa:a=>{sheet.s.a=a;drawSh()},stepc:()=>nw('pick',{g:'step',back:sheet}),
  puts:()=>{const{g,i,s}=sheet;shut();edit(r=>{i!=null?r[g][i]=s:r[g].push(s)})},close:()=>{if(sheet?.back){sheet=sheet.back;drawSh()}else shut()},ask,easy};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled){const[k,x]=b.dataset.do.split(':');DO[k]?.(b.dataset.a,x);return}if(e.target.id==='dlg')shut()});
-document.addEventListener('input',e=>{if(e.target.id==='aiq')aiQ=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='aiq')aiQ=e.target.value;if(/^t_/.test(e.target.id)&&sheet){readT();drawPv()}});
 $('#dlg').addEventListener('cancel',()=>{sheet=null});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--pn',$('#pn').offsetHeight+'px')).observe($('#pn'));
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;$('#tl')&&drawTl(curCase())}});
 self.routineLab={sim,cases,SEED,summary,mk,sg,rg,at,ac};
 const boot=d=>{drawHome();if(d?.E){E=d.E;go('edit');drawEd()}};
